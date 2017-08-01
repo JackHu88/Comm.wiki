@@ -1,0 +1,439 @@
+<%@ Page Language="C#" masterpagefile="~masterurl/default.master" inherits="Microsoft.SharePoint.WebPartPages.WebPartPage, Microsoft.SharePoint, Version=16.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c" meta:progid="SharePoint.WebPartPage.Document" %>
+<%@ Register tagprefix="SharePoint" namespace="Microsoft.SharePoint.WebControls" assembly="Microsoft.SharePoint, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c" %>
+<asp:Content id="Content1" runat="Server" contentplaceholderid="PlaceHolderMain">
+
+<div id="sample"></div>
+
+</asp:Content>
+
+<asp:Content id="Content2" runat="server" contentplaceholderid="PlaceHolderAdditionalPageHead">
+
+<script type="text/javascript" src="../SiteAssets/js/fetch.js"></script>
+<script type="text/javascript" src="../SiteAssets/js/es6-promise.min.js"></script>
+<script type="text/javascript" src="../SiteAssets/js/pnp.min.js"></script>
+<script type="text/javascript">
+    $pnp.setup({
+        headers: {
+            "Accept": "application/json; odata=verbose"
+        }
+    });
+</script>
+
+
+<script type="text/javascript">
+	$pnp.sp.web.get().then(function (web) {
+        var currentWeb = web;
+    });
+    
+    $pnp.sp.web.ensureUser("123@test.com").then(function (user)
+    {
+        var u = user;
+		var userId= user.data.Id;	
+    });
+	
+	var batch = $pnp.sp.createBatch();
+	$pnp.sp.web.inBatch(batch).ensureUser("a6anqzz").then(function (user){
+		var userId= user.data.Id;	
+		console.log(userId);
+	})
+	batch.execute().then(d => console.log("Done"));
+	
+	//$pnp.sp.web.select("AllProperties").expand("AllProperties")
+	$pnp.sp.web.select("Title", "AllProperties").expand("AllProperties").get().then(r => {   
+		console.log(r);
+	});
+    
+    /*** new item ***/
+    $pnp.sp.web.lists.getByTitle("TestList").items
+	.add({"Title":"Test01","UserId":"10"})
+	.then(function(result){
+		console.log(result.data)
+	})
+	
+	var sample=document.getElementById("sample");
+	
+	function ensureSampleData() {  
+	     return new Promise(function (resolve, reject) { 
+
+			$pnp.sp.web.lists.ensure("Read List Sample").then(function (result) {
+				if (result.created) {
+					Promise.all([ 
+				         result.list.items.add({ Title: "Item 1" }), 
+				         result.list.items.add({ Title: "Item 2" }), 
+				         result.list.items.add({ Title: "Item 3" }), 
+				         result.list.items.add({ Title: "Item 4" }), 
+				         result.list.items.add({ Title: "Item 5" }), 
+				         result.list.items.add({ Title: "Item 6" }), 
+				     ]).then(function () { resolve(result.list); }); 
+				  } else { 
+			         resolve(result.list); 
+			      } 
+			});
+		});
+	}
+	
+	 // ensure our list and data, then retrieve it: 
+     ensureSampleData().then(function (list) { 
+
+         // get the first page of items 
+         list.items.top(2).orderBy("Title").getPaged().then(function (result) { 
+
+             // show the first page of results 
+             sample.append(result.results); 
+
+             // always see if there are more results before requesting them 
+             if (result.hasNext) { 
+
+                 result.getNext().then(function (result2) { 
+
+                     // show the second page of results 
+                     sample.append(result2.results); 
+                 }); 
+             } 
+         }); 
+     }); 
+
+	
+	/*** update item ***/
+	$pnp.sp.web.lists.getByTitle("TestList").items.getById("6").update({"Title":"test01"}).then(function(result){
+		console.log(result.item);
+	})
+	
+	$pnp.sp.web.lists.getByTitle("Marketing").items.getById("5").update({"UserId":{"results": [59,42] }}).then(function(result){
+		console.log(result);
+	})
+	
+	$pnp.sp.web.lists.getByTitle("TestList").items.top(1).filter("Title eq 'test01'")
+	.get($pnp.ODataEntityArray($pnp.Item)).then(function(items){
+		console.log(items);
+		if (items.length > 0) {
+			items[0].update({
+				Title: "updated",
+			}).then(_ => {
+				console.log("Update Complete of item index 0.")
+			});
+		}
+	});
+	
+	/*** query list ***/			 
+	$pnp.sp.web.lists.getByTitle("TestList").getItemsByCAMLQuery().then(function (listitems) {
+    	console.log(listitems);
+    });
+    
+    var camlQuery={ 
+    	ViewXml: "<View>\
+			    <RowLimit>0</RowLimit>\
+			    <Query>\
+			    <Where>\
+			    <Eq><FieldRef Name='User' /><Value Type='User'><UserID/></Value></Eq>\
+			    </Where>\
+			    </Query>\
+			    </View>" 
+    };   
+    $pnp.sp.web.lists.getByTitle("TestList").getItemsByCAMLQuery(camlQuery).then(function (listitems) {
+    	console.log(listitems);
+    });
+    
+    //expand user field
+    $pnp.sp.web.lists.getByTitle("TestList").items.filter("Title eq 'Test'")
+    .expand('Author').select("Id,Author/Title,Author/EMail").get().then(function(result) {
+	    console.log(result)
+	});
+	
+	//filter current user
+	$pnp.sp.web.lists.getByTitle('TestList').items.filter("AuthorId eq '"+_spPageContextInfo.userId+"'").get().then(function(result) {
+	    console.log(result)
+	});
+
+
+    
+    $pnp.sp.web.lists.getByTitle("TestList").items.filter("Title eq 'Test'").get().then(function(result) {
+	    console.log(result)
+	});
+    
+    $pnp.sp.web.lists.getByTitle('TestList').items.skip(5).top(10).get().then(function(d) {
+	   console.log(d.map(function(d) {
+	      return d.Id;
+	   }));
+	});
+	
+	// we can also select and order results 
+    $pnp.sp.web.lists.getByTitle('TestList').items.select("Title").orderBy("Title").get().then(function(result) {
+	    console.log(result)
+	});
+    // we can also filter results 
+    $pnp.sp.web.lists.getByTitle('TestList').items.select("Title").filter("Title eq 'Item 1'").get().then(function(result) {
+	    console.log(result)
+	});
+	
+	/**** create folder ****/
+	$pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents").folders.add("test").then(function(result){
+		console.log(result.data.ServerRelativeUrl);
+	})
+	
+	$pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/Shared Documents").folders.add("test").then(function(result){	
+		var file=$("#Attachment").get(0).files[0];		
+		result.folder.files.add(file.name,file,true);
+	})
+
+    
+    /*** get user by id ***/
+    $pnp.sp.web.siteUsers.getById("10").get().then(function(result) {
+	    console.log(result);
+	});
+	//$pnp.sp.web.siteUsers.getByLoginName("'<User Login Name>'")
+	//$pnp.sp.web.siteUsers.getByEmail("<User Email ID>")
+	
+	/*** check user in group ***/
+	$pnp.sp.web.siteGroups.getByName('Dev Owners').users
+	.getById("10").get().then(function(result){
+	    console.log(result);
+	}).catch(function(err) {
+	    console.log("User not found: " + err);
+	});
+	
+	//add user to group
+	
+	$pnp.sp.web.siteGroups.getByName("Dev Owners").users.add("i:0#.f|membership|123@test.com").then(function (d) {    
+        d.select("Id,Email,LoginName,Title").get().then(userData => {
+            console.log(userData);
+        });
+    });
+	
+	var requestUri = _spPageContextInfo.webAbsoluteUrl + "/_api/web/sitegroups(780)/users";
+	$.ajax({
+	url: requestUri,
+	type: "POST",
+	data:JSON.stringify({
+		'__metadata': { 'type': 'SP.User' }, 
+		'LoginName': 'i:0#.f|membership|123@test.com'
+	}),
+	headers: {
+		"accept":"application/json;odata=verbose",
+		"content-type": "application/json;odata=verbose",
+		"X-RequestDigest":$("#__REQUESTDIGEST").val()
+	},
+	success: function(){
+		console.log("done")
+	},
+	error: function(err){
+		console.log(err)
+	}
+	});
+	
+	
+	var batch = $pnp.sp.createBatch();
+	$pnp.sp.web.siteGroups.getByName("Dev Members").users
+	.inBatch(batch).add("i:0#.f|membership|123@test.com").then(function(d){
+		console.log(d)
+	});
+	$pnp.sp.web.siteGroups.getByName("Dev Members").users
+	.inBatch(batch).add("i:0#.f|membership|123@test.com").then(function(d){
+		console.log(d)
+	});
+	$pnp.sp.web.siteGroups.getByName("Dev Members").users
+	.inBatch(batch).add("i:0#.f|membership|123@test.com").then(function(d){
+		console.log(d)
+	});
+	batch.execute().then(function(){
+		console.log("batch done");
+	});
+	
+	
+	
+	
+	//Retrieve Properties of Current User
+	$pnp.sp.profiles.myProperties.get().then(function(result) {
+		props = result.UserProfileProperties.results;
+		var propValue = "";
+		props.forEach(function(prop) {
+		propValue += prop.Key + " - " + prop.Value + "<br/>";
+		});
+		document.getElementById("sample").innerHTML = propValue;
+	}).catch(function(err) {
+		console.log("Error: " + err);
+	});
+	
+	//$pnp.sp.profiles.getPropertiesFor("i:0#.f|membership|admin@sharepointsite.onmicrosoft.com")
+	
+	
+	
+	/***** batch *****/
+	var batch = $pnp.sp.createBatch();
+	var promises = [];
+	
+	promises.push($pnp.sp.web.lists.getByTitle('Batch').items.inBatch(batch).add({Title:Date.now().toString()}))
+	promises.push($pnp.sp.web.lists.getByTitle('Batch').items.inBatch(batch).add({Title:Date.now().toString()}))
+	
+	Promise.all(promises).then(function(){
+	    console.log("Batch items creation is completed");
+	})
+	batch.execute();
+	
+	
+	
+	var batchResults = [];
+	var batch = new $pnp.sp.createBatch();
+	$pnp.sp.web.getList('/sites/dev01/lists/custom01').items.inBatch(batch).get().then(function(d) {
+	  batchResults.push({ 
+	    custom01: d 
+	  });
+	});
+	$pnp.sp.web.getList('/sites/dev01/lists/custom02').items.inBatch(batch).get().then(function(d) {
+	  batchResults.push({ 
+	    custom02: d 
+	  });
+	});
+	for (var i = 0, len = 10; i < len; i += 1) {
+	  $pnp.sp.web.getList('/sites/dev01/lists/custom03').inBatch(batch).items.add({ 
+	    Title: 'Item ' + i 
+	  });
+	}
+	batch.execute().then(function() {
+	  console.log("All is done!", batchResults);
+	});
+	
+	/***** File ***/
+	
+	$pnp.sp.web.getFolderByServerRelativeUrl("/sites/dev/SharedDocuments")
+	.files.add(file.name,file,true).then(function(results){
+		return results.file.listItemAllFields.get().then(function(item) {
+			return item.Id;
+		});
+	}).then(function(itemId) {
+		// set metadata
+		metadata={
+			"SampleNo": "1111"
+		};
+		if (metadata) {
+			return $pnp.sp.web.lists.getByTitle("Document Library").items.getById(itemId).update(metadata);
+		} else {
+			return Promise.resolve();
+		}
+	});
+		
+
+	//$pnp.sp.web.getFileByServerRelativeUrl(file.url)
+	var files;
+	$pnp.sp.web
+	   .getFolderByServerRelativeUrl(_spPageContextInfo.webServerRelativeUrl + '/Pages') // Here comes a folder/subfolder path
+	   .files
+	   .expand('Files/ListItemAllFields') // For Metadata extraction
+	   .select('Title,Name')              // Fields to retrieve
+	   .get()
+	   .then(function(item) {
+		  files = item;
+	   });
+
+	var folders;
+	$pnp.sp.web
+	   .getFolderByServerRelativeUrl(_spPageContextInfo.webServerRelativeUrl + '/Pages') // Here comes a folder/subfolder path
+	   .files
+	   .expand('Folders/ListItemAllFields') // For Metadata extraction
+	   .select('Title,Name')              // Fields to retrieve
+	   .get()
+	   .then(function(item) {
+		 folders = item;
+	   });
+    
+	//
+	
+	//get columns from folder
+	$pnp.sp.web
+    .getFolderByServerRelativeUrl('/sites/dev/SharedDocuments')
+    .files
+    .expand('ListItemAllFields')
+    .get()
+    .then(function (files) {
+        var results = files.filter(file => {
+            return file.ListItemAllFields;
+        });
+
+        console.log(results);
+    });
+	
+	
+	let batch = pnp.sp.createBatch();
+	$pnp.sp.web.getFolderByServerRelativeUrl(folderName).folders.inbatch(batch).add(folder1RelatedServerUrl).then(r => {
+		console.log(r)
+	});
+	$pnp.sp.web.getFolderByServerRelativeUrl(folderName).folders.inbatch(batch).add(folder2RelatedServerUrl).then(r => {
+		console.log(r)
+	});
+	$pnp.sp.web.getFolderByServerRelativeUrl(folderName).folders.inbatch(batch).add(folder3RelatedServerUrl).then(r => {
+		console.log(r)
+	});
+	batch.execute().then(() => console.log("All done!"));
+	
+	
+	//.orderBy("Modified", true)
+	
+	//move file
+	$pnp.sp.web.getFileByServerRelativeUrl(serverRelativeUrl).moveTo(finalPath, 1).then(r => {
+		console.log(r)
+	});
+	
+	//paging
+	$pnp.sp.web.lists.getByTitle("Config3").items.orderBy("Title").top(2).getPaged().then(d => {
+        show(d);
+        d.getNext().then(d => show(d));
+    }); 
+	
+	//add multiple items
+	var list = $pnp.sp.web.lists.getByTitle("BatchTest");
+
+	list.getListItemEntityTypeFullName().then(entityTypeFullName => {
+
+    var batch = $pnp.sp.web.createBatch();
+
+    for (var i = 0; i < 100; i++) {
+
+        list.items.inBatch(batch).add({
+            Title: "Test"+i,
+        }, entityTypeFullName).then(b => {
+            console.log(b.data.Title);
+        });
+    }
+
+    batch.execute().then(d => console.log("Done"));
+	
+	//send email
+	var emailProps = {
+		To: to,
+		CC: cc,
+		BCC:[],
+		Subject: subject,
+		Body: body
+	};
+	$pnp.sp.utility.sendEmail(emailProps ).then(function() {				
+		console.log("Email Sent");
+	});
+
+	
+	//search user by name
+	$pnp.sp.utility.searchPrincipals(
+	"Andy Yu",
+	$pnp.PrincipalType.User,
+	$pnp.PrincipalSource.All,
+	"",
+	10).then(function(principals){
+		console.log(principals.SearchPrincipalsUsingContextWeb.results);
+	});
+	
+	
+	//expand user in group
+	$pnp.sp.utility.expandGroupsToPrincipals(["Incognito Tracking System - Dev Owners"]).then(function(principals){
+		console.log(principals.ExpandGroupsToPrincipals.results);
+	});
+	
+	
+});
+	
+	
+</script>
+
+
+
+
+
+</asp:Content>
