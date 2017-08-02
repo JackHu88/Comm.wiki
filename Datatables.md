@@ -69,9 +69,15 @@
     `table.draw();`
 `},1000);*/`
 
-`//Update row`
+`
+//update row
+var table = $('#onGoingLicense').dataTable();
+table.fnUpdate(epr_tmpl , $("tr[data-id='123'")[0], 9);
+
+//Update row`
 `var myDataTable = $('#onGoingLicense').DataTable();`
 `var row = myDataTable.row("tr[data-id='" + id + "']");`
-`myDataTable.cell(row, 9).data("text").draw();`
+`myDataTable.cell(row, 9).data("text").draw();
+`
 
 
