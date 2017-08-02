@@ -14,7 +14,7 @@
 });`
 
 
-**CSOM -  **
+**JSOM -  **
 `
 var users = [];
 var userProfileProperties = [];
