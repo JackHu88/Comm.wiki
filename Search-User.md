@@ -19,7 +19,6 @@
 var userProfileProperties = [];
 function getAllUsers(searchTerm) {
     clientContext = new SP.ClientContext.get_current();
-
     //Building Keyword query for the search
     var keywordQuery = new Microsoft.SharePoint.Client.Search.Query.KeywordQuery(clientContext);
     keywordQuery.set_queryText(searchTerm);
