@@ -18,3 +18,12 @@ https://blogs.technet.microsoft.com/meamcs/2012/05/30/prepare-sharepoint-farm-pa
 ### 2016
 https://collab365.community/we-go-step-by-step-installation-of-sharepoint-2016-rtm/
 
+
+
+### Alternate Access Mapping Configuration
+https://www.codeproject.com/articles/530934/sharepoint-alternate-access-mapping-configuration
+
+https://blog.blksthl.com/2012/12/03/a-guide-to-alternate-access-mappings-basics-in-sharepoint-2013/
+
+https://www.mssqltips.com/sqlservertip/3709/using-a-host-header-as-a-sharepoint-site-path/
+
