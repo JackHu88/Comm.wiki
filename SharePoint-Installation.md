@@ -12,6 +12,9 @@ https://collab365.community/step-by-step-installation-of-sharepoint-2013-on-wind
 
 https://www.stephensaw.me/installing-sharepoint-2013-on-windows-server-2012-part-1/
 
+* Multiple Roles
+https://blogs.technet.microsoft.com/meamcs/2012/05/30/prepare-sharepoint-farm-part-4-install-and-configure-sharepoint-farm-3-tier/
+
 ### 2016
 https://collab365.community/we-go-step-by-step-installation-of-sharepoint-2016-rtm/
 
