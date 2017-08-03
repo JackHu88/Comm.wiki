@@ -4,4 +4,14 @@ http://sharepoint-tutorial.net/page/install-sharepoint.aspx
 
 http://sharepoint-tutorial.net/page/install-sharepoint-2013.aspx
 
+
+### 2013
 https://social.technet.microsoft.com/wiki/contents/articles/14209.sharepoint-2013-installation-step-by-step.aspx
+
+https://collab365.community/step-by-step-installation-of-sharepoint-2013-on-windows-server-1/
+
+https://www.stephensaw.me/installing-sharepoint-2013-on-windows-server-2012-part-1/
+
+### 2016
+https://collab365.community/we-go-step-by-step-installation-of-sharepoint-2016-rtm/
+
