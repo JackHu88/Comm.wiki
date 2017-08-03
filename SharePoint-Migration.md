@@ -1,5 +1,6 @@
 ### SP 2010 TO 2013
 https://en.share-gate.com/blog/step-by-step-upgrade-sharepoint-2010-database-to-sharepoint-2013
+
 https://www.codeproject.com/Articles/663663/Live-Migration-of-SharePoint-to-SharePoint
 http://www.c-sharpcorner.com/UploadFile/Roji.Joy/sharepoint-2013-upgrade-step-by-step-from-sharepoint-2010/
 http://www.cnblogs.com/ahghy/archive/2013/04/15/3022432.html
