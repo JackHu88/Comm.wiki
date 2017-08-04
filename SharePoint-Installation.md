@@ -27,3 +27,5 @@ https://blog.blksthl.com/2012/12/03/a-guide-to-alternate-access-mappings-basics-
 
 https://www.mssqltips.com/sqlservertip/3709/using-a-host-header-as-a-sharepoint-site-path/
 
+http://www.it165.net/design/html/201406/2670.html
+
