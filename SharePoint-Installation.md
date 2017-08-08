@@ -33,3 +33,7 @@ http://www.it165.net/design/html/201406/2670.html
 
 ### Setup Load Balance
 http://www.boostsolutions.com/blog/how-to-setup-load-balance-in-sharepoint-2010-farm/
+
+http://www.harbar.net/articles/wfm2.aspx
+
+
