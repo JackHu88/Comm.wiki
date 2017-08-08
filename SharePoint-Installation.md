@@ -31,4 +31,5 @@ https://www.mssqltips.com/sqlservertip/3709/using-a-host-header-as-a-sharepoint-
 
 http://www.it165.net/design/html/201406/2670.html
 
-
+### Setup Load Balance
+http://www.boostsolutions.com/blog/how-to-setup-load-balance-in-sharepoint-2010-farm/
