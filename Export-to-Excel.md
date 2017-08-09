@@ -80,3 +80,56 @@ public void ExportExcel(SPGridView mygridview)
             HttpContext.Current.Response.End();
         }
 ```
+
+### CSV
+```
+ private void ExportToCSV(HttpContext context, SPListItemCollection dtData)
+        {
+              
+           context.Response.ContentType = "Application/x-msexcel";
+           context.Response.AddHeader("content-disposition", "attachment;filename=" + dtData.List.Title.Replace(" ", "") + ".csv");
+           context.Response.Write(GetCSV(dtData));
+           context.Response.End();
+        }
+
+        private string GetCSV(SPListItemCollection dataTable)
+        {
+            //create the stringbuilder that would hold the data
+            StringBuilder sb = new StringBuilder();
+            //check if there are columns in the datatable
+            if (dataTable.Count != 0)
+            {
+                //loop thru each of the columns for headers
+                foreach (SPField column in dataTable.Fields)
+                {
+                    //append the column name followed by the separator
+                    if (!column.Hidden)
+                    {
+                        sb.Append(column.Title.Replace(",", "") + ',');
+                    }
+                }
+                //append a carriage return
+                sb.Append("\r\n");
+
+                //loop thru each row of the datatable
+                foreach (SPListItem row in dataTable)
+                {
+                    foreach (SPField column in dataTable.Fields)
+                    {
+                        //append the column name followed by the separator
+                        if (!column.Hidden)
+                        {
+                            sb.Append(Convert.ToString(row[column.InternalName]).Replace(",", "") + ',');
+                        }
+                    }
+                    //append a carriage return
+                    sb.Append("\r\n");
+                }
+            }
+            return sb.ToString();
+        }
+        #endregion
+    }
+}
+
+```
