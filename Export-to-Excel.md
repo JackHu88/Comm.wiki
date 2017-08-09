@@ -50,3 +50,33 @@ private static void ExporttoExcel(DataTable table)
             HttpContext.Current.Response.End();
         }
 ```
+
+### SPGridView
+```
+ protected override void OnPreRender(EventArgs e)  
+        {  
+            base.OnPreRender(e);
+            SPSite oSiteCollection = SPContext.Current.Site;
+            SPWeb oWeb = SPContext.Current.Web;
+            SPList oList = oWeb.Lists["MyList"];
+            SPQuery query = new SPQuery();
+            query.Query = "<Where><Eq><FieldRef Name='Author' /><Value Type='User'>System Account</Value></Eq></Where>";//here you can filter your data
+            SPListItemCollection Mylistcollection = oList.GetItems(query);
+            DataTable dt = Mylistcollection.GetDataTable(); 
+            myGridView.DataSource = dt;  
+            myGridView.DataBind();  
+        }  
+ 
+ 
+public void ExportExcel(SPGridView mygridview)
+        {
+            HttpContext.Current.Response.ClearContent();
+            HttpContext.Current.Response.AddHeader("content-disposition", "attachment; filename=MyExcelFile.xls");
+            HttpContext.Current.Response.ContentType = "application/excel";
+            StringWriter sw = new StringWriter();
+            HtmlTextWriter htw = new HtmlTextWriter(sw);
+            mygridview.RenderControl(htw);
+            HttpContext.Current.Response.Write(sw.ToString());
+            HttpContext.Current.Response.End();
+        }
+```
