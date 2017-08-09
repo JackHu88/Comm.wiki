@@ -1,5 +1,6 @@
 **PnP**
-`$pnp.sp.profiles.getPropertiesFor(loginName).then(function(result) {
+```
+$pnp.sp.profiles.getPropertiesFor(loginName).then(function(result) {
     var props = result.UserProfileProperties.results;
     var manager=af.getProperty(props,"Key","Manager");
     manager=manager[0].Value;
@@ -11,11 +12,12 @@
     });
 }).catch(function(err) {
     af.error("Submission failed: " + err);
-});`
+});
+```
 
 
 **JSOM -  **
-`
+```
 var users = [];
 var userProfileProperties = [];
 function getAllUsers(searchTerm) {
@@ -54,10 +56,12 @@ function onSuccess() {
 }
 function onQueryError(sender, args) {
     alert(args.get_message());
-}`
+}
+```
 
 **SharePoint Online Credentials**
-`using (ClientContext clientContext = new ClientContext("https://yoursite.sharepoint.com/"))
+```
+using (ClientContext clientContext = new ClientContext("https://yoursite.sharepoint.com/"))
 {
     SecureString passWord = new SecureString();
     foreach (char c in "yourpassword".ToCharArray()) passWord.AppendChar(c);
@@ -65,4 +69,5 @@ function onQueryError(sender, args) {
     Web web = clientContext.Web;
     clientContext.Load(web);
     clientContext.ExecuteQuery();
-} `
+} 
+```
