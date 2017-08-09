@@ -8,6 +8,6 @@ Edit .csproj file add following nodes to <PropertyGroup> node.
 <ProjectMode>SharePointCustomization</ProjectMode>
 <TargetOfficeVersion>15.0</TargetOfficeVersion>
 <FileUpgradeFlags>0</FileUpgradeFlags>
-<UpgradeBackupLocation>blah\blah\blah</UpgradeBackupLocation>
+<UpgradeBackupLocation>C:\Projects\Project\Backup1\ProjectName\</UpgradeBackupLocation>
 <OldToolsVersion>4.0</OldToolsVersion>
 ```
