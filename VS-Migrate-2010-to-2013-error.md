@@ -11,3 +11,7 @@ Edit .csproj file add following nodes to <PropertyGroup> node.
 <UpgradeBackupLocation>C:\Projects\Project\Backup1\ProjectName\</UpgradeBackupLocation>
 <OldToolsVersion>4.0</OldToolsVersion>
 ```
+
+### The project file .csproj has been moved, renamed or is not on your computer
+
+Open the .sln (solution) file and check the path to the project in there. It may be pointing to the wrong location or wrong name
