@@ -1,4 +1,4 @@
-### DataTable
+### Get DataTable
 ```
  SPQuery query = new SPQuery();
  query.Query = @"<OrderBy><FieldRef Name ='LinkOrder'></FieldRef></OrderBy>";
@@ -45,4 +45,21 @@ if (Folder != null && Folder.Exists == true)
     Folder.Recycle();
 }
  ssweb.AllowUnsafeUpdates = false;
+```
+
+### User Field
+
+```
+SPFieldUserValueCollection users= (SPFieldUserValueCollection)item[str];
+foreach (SPFieldUserValue user in users)
+{
+   if (user!= null && user.User != null)
+   {
+       if (user.User.Email != string.Empty)
+       {
+           string email=user.User.Email;
+           string name=user.User.Name;
+       }
+   }
+}
 ```
