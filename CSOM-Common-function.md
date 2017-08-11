@@ -1,6 +1,7 @@
 
 ### Add Attachment
 ```
+ClientContext context = new ClientContext("http://sp2013");
 List list = context.Web.Lists.GetByTitle("Test");
 context.Load(list);
 context.ExecuteQuery();
