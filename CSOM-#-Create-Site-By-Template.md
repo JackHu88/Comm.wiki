@@ -36,7 +36,75 @@ if (subWeb == null)
     subWeb = web.Webs.Add(webInfo);
     context.Load(subWeb);
     context.ExecuteQuery();
+
+    List list = subWeb.Lists.GetByTitle("Test");
+    AddItem(context, list);
+    Console.ReadLine();
+
 }
 
 Console.WriteLine(subWeb.Url);
+
+static Test TableToObject(SqlDataReader reader)
+        {
+            Test obj = new Test
+            {
+                title = reader[0].ToString(),
+                filename = reader[1].ToString(),
+                filecontent = (byte[])reader[2],
+            };
+            return obj;
+        }
+
+        static List<Test> GetTest()
+        {
+            string connectionString = ConfigurationManager.AppSettings["SqlConnectionString"];
+
+            string queryString = "Select * FROM [dbo].[Test]";
+
+            List<Test> oList = new List<Test>();
+
+            using (SqlConnection connection = new SqlConnection(connectionString))
+            {
+                SqlCommand command = new SqlCommand(queryString, connection);
+                connection.Open();
+                SqlDataReader reader = command.ExecuteReader();
+
+                while (reader.Read())
+                {
+                    Notes obj = TableToObject(reader);
+                    oList.Add(obj);
+                }
+                //JavaScriptSerializer oSerializer = new JavaScriptSerializer();
+                //readerJson = oSerializer.Serialize(oList);
+                reader.Close();
+                connection.Close();
+            }
+            return oList;
+        }
+
+        static void AddItem(ClientContext context, List list){
+            List<Test> testItems = GetTest();
+            foreach (Test testItem in testItems)
+            {
+
+                string title= testItem.title;
+                ListItem item = list.AddItem(new ListItemCreationInformation());
+                item["Title"] = title;
+                item.Update();
+                context.ExecuteQuery();
+
+                string fileName = testItem.filename;
+                byte[] filecontent = testItem.filecontent;
+
+                var attInfo1 = new AttachmentCreationInformation();
+                attInfo1.ContentStream = new MemoryStream(filecontent);
+                attInfo1.FileName = fileName;
+                var att1 = item.AttachmentFiles.Add(attInfo1);
+
+                context.Load(att1);
+                context.ExecuteQuery();
+                Console.WriteLine(att1.ServerRelativeUrl);
+            }
+        }
 ```
