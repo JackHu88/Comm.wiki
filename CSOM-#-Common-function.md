@@ -26,9 +26,10 @@ context.ExecuteQuery();
 Console.WriteLine(att.ServerRelativeUrl);
 
 //byte[] filecontent= (byte[])reader[0];
+```
 
-
-###Check Folder###
+### Check Folder
+```
  public bool FolderExists(string library, string name) {
 
         using (var ctx = new ClientContext("http://sp2013")) {
