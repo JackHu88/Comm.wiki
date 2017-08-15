@@ -8,6 +8,10 @@
             "Accept": "application/json; odata=verbose"
         }
     });
+
+    //On promise
+    $pnp.sp.web=new $pnp.Web(_spPageContextInfo.webServerRelativeUrl);
+
 </script>
 
 
