@@ -42,4 +42,5 @@ http://www.boostsolutions.com/blog/how-to-setup-load-balance-in-sharepoint-2010-
 
 http://www.harbar.net/articles/wfm2.aspx
 
-
+### 2010 upgrade to 2013 permission lost
+http://www.cnblogs.com/cwyang/p/5015207.html
