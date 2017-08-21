@@ -108,3 +108,59 @@ static Test TableToObject(SqlDataReader reader)
             }
         }
 ```
+
+### Create group
+```
+private enum AssociatedGroup
+    {
+        Owners,
+        Members,
+        Vistors
+    }
+
+    private void CreateGroup(string title, string description, AssociatedGroup associatedGroup, Web web)
+    {
+        var groupCreation = new GroupCreationInformation();
+        groupCreation.Title = title;
+        groupCreation.Description = title;
+
+        var group = web.SiteGroups.Add(groupCreation);
+
+        var collRoleDefinitionBinding = new RoleDefinitionBindingCollection(SpClientContext);
+
+        switch (associatedGroup)
+        {
+            case AssociatedGroup.Owners:
+                web.AssociatedOwnerGroup = group;
+                web.AssociatedOwnerGroup.Update();
+                var adminRoleDefinition = web.RoleDefinitions.GetByType(RoleType.Administrator);
+                collRoleDefinitionBinding.Add(adminRoleDefinition);
+                break;
+
+            case AssociatedGroup.Members:
+                web.AssociatedMemberGroup = group;
+                web.AssociatedMemberGroup.Update();
+                var contributerDefinition = web.RoleDefinitions.GetByType(RoleType.Contributor);
+                collRoleDefinitionBinding.Add(contributerDefinition);
+                break;
+
+            case AssociatedGroup.Vistors:
+                web.AssociatedVisitorGroup = group;
+                web.AssociatedVisitorGroup.Update();
+                var vistorDefinition = web.RoleDefinitions.GetByType(RoleType.Reader);
+                collRoleDefinitionBinding.Add(vistorDefinition);
+                break;
+        }
+
+        web.RoleAssignments.Add(group, collRoleDefinitionBinding);
+        group.Update();
+        web.Update();
+
+        /*User owner = web.EnsureUser(@"domainName\ownerName");
+        Group group = web.SiteGroups.Add(groupCreationInfo);
+        group.Owner = owner;
+        group.Users.AddUser(member);
+        group.Update();       
+        clientContext.ExecuteQuery(); */
+    }
+```
