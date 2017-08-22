@@ -92,6 +92,18 @@ static Test TableToObject(SqlDataReader reader)
                 ListItem item = list.AddItem(new ListItemCreationInformation());
                 item["Title"] = title;
                 item.Update();
+                context.Load(item, oitem => oitem.RoleAssignments);
+                context.ExecuteQuery();
+
+                //stop inherit permission for item
+                item.BreakRoleInheritance(true, false);
+                item.RoleAssignments.ToList().ForEach(ra => ra.DeleteObject()); 
+                var collRoleDefinitionBinding = new RoleDefinitionBindingCollection(context);
+                var web = list.ParentWeb;
+                var contributerDefinition = web.RoleDefinitions.GetByType(RoleType.Contributor);
+                collRoleDefinitionBinding.Add(contributerDefinition);                
+                User member = web.EnsureUser(@"DOMAIN\\alias");
+                item.RoleAssignments.Add(member, collRoleDefinitionBinding);
                 context.ExecuteQuery();
 
                 string fileName = testItem.filename;
