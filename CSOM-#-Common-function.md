@@ -49,3 +49,48 @@ Console.WriteLine(att.ServerRelativeUrl);
     }
 
 ```
+
+### Set Lookup field
+```
+var categorySet = Categories.Split(';');
+List<FieldLookupValue> branchLookupValueList = new List<FieldLookupValue>();
+List<Categorie> _list = new List<Categorie>();
+_list = listCategories.Where(a => categorySet.Contains(a.Title)).ToList();
+foreach (var item in _list)
+{
+    FieldLookupValue LookupColBranch = new FieldLookupValue();
+    LookupColBranch.LookupId = Convert.ToInt32(item.ID);
+    branchLookupValueList.Add(LookupColBranch);
+}
+if (branchLookupValueList.Count > 0)
+{
+    listItem["Categories"] = branchLookupValueList;
+}
+```
+
+### Add Multiple User
+```
+List<FieldUserValue> reviewers = new List<FieldUserValue>();
+FieldUserValue userVal = FieldUserValue.FromUser(loginName);
+reviewers.Add(userVal);
+if (reviewers.Count > 0)
+	item["Reviewer"] = reviewers;
+
+string[] arrReviewers = null;
+arrReviewers = strReviewers.Split(';');
+var Users = UserList.Where(s => arrReviewers.Contains(s.Name)).ToList();
+```
+
+### Create file
+```
+byte[] filecontent = testItem.filecontent;
+string fileName = testItem.filename;
+Folder folder = list.RootFolder;
+FileCreationInformation fileCreate = new FileCreationInformation();
+fileCreate.Content = filecontent;
+string strUrl=web.Url+ "/Shared%20Documents/" + fileName;
+fileCreate.Url = strUrl;
+folder.Files.Add(fileCreate);
+web.Update();
+context.ExecuteQuery();
+```
