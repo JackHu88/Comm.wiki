@@ -2,6 +2,9 @@
 http://www.cnblogs.com/hannover/archive/2010/09/25/1834287.html
 https://www.ibm.com/support/knowledgecenter/en/SSVRGU_9.0.1/basic/H_NOTESCOLOROBJECT_CLASS.html
 
+### Access (Domino) server with form based authentication
+https://stackoverflow.com/questions/8731857/net-consuming-http-services-on-domino-server-with-form-based-authentication
+
 ### C# 访问Domino对象，拆离富文本域中的附件
 http://blog.csdn.net/kangkanglou/article/details/38776309
 ```
