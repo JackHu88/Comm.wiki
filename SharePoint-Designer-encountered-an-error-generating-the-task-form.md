@@ -37,7 +37,9 @@ C:\Windows\assembly\GAC_MSIL
 2.删除掉如下的文件夹：
 
 Policy.14.0.Microsoft.Office.InfoPath
+
 Policy.14.0.Microsoft.Office.InfoPath.Client.Internal.Host
+
 Policy.14.0.Microsoft.Office.InfoPath.FormControl
 
 3.  运行“ IISRESET /noforce” 重启IIS
