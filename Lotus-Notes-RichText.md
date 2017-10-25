@@ -4,6 +4,7 @@ https://www.ibm.com/support/knowledgecenter/en/SSVRGU_9.0.1/basic/H_NOTESCOLOROB
 
 ### Access (Domino) server with form based authentication
 https://stackoverflow.com/questions/8731857/net-consuming-http-services-on-domino-server-with-form-based-authentication
+http://ziuek.blogspot.hk/2009/01/how-to-call-secured-domino-webservice.html
 ```
 using System;
 using System.Collections.Generic;
@@ -81,7 +82,7 @@ namespace WebDomino
             ServicePointManager.Expect100Continue = false;
 
             var request = (HttpWebRequest)WebRequest.Create(String.Format("http://{0}//names.nsf?Login", ServerHostName));
-            request.CookieContainer = cookies;
+            /*request.CookieContainer = cookies;
             request.Method = "POST";
             request.ContentType = "application/x-www-form-urlencoded";
             using (var requestStream = request.GetRequestStream())
@@ -96,7 +97,34 @@ namespace WebDomino
                 var result = reader.ReadToEnd();  
 
                 // Success is assumed here--in production code it should not be
-            }                                           
+            }*/
+            request.Method = "POST";
+                request.AllowAutoRedirect = false;
+                request.ContentType = "application/x-www-form-urlencoded";
+                request.CookieContainer = cookies;
+                request.KeepAlive = false;
+                request.ConnectionGroupName = Guid.NewGuid().ToString();
+
+                // Prepare POST body
+                string post = "Username=" + UserName + "&Password=" + Password;
+                byte[] bytes = Encoding.ASCII.GetBytes(post);
+
+                // Write data to request
+                request.ContentLength = bytes.Length;
+                Stream streamOut = request.GetRequestStream();
+                streamOut.Write(bytes, 0, bytes.Length);
+                streamOut.Close();
+                // Get response
+
+                using (HttpWebResponse response = (HttpWebResponse)request.GetResponse()) 
+                { 
+                    if (response.StatusCode == HttpStatusCode.Found)
+                    {
+                       var result = reader.ReadToEnd();  
+                       // Success is assumed here--in production code it should not be
+                       Get(url);
+                    }
+               }                   
         }
 
         public ViewReader GetViewReader(string dbPath, string viewName)
