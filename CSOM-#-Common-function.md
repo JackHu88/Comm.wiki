@@ -176,3 +176,64 @@ contentType.FieldLinks.Reorder(new string[] {"Categories", "Comments", "Created"
 contentType.Update(false);
 context.ExecuteQuery();
 ```
+
+### Create List View
+```
+ViewCollection viewCollection = list.Views;
+ViewCreationInformation createView = new ViewCreationInformation();
+Microsoft.SharePoint.Client.View view = null;
+string query = "";
+
+//By Priority
+query = @"<OrderBy><FieldRef Name='AIPriority' Ascending='False' /></OrderBy>
+            <GroupBy Collapse=""TRUE""> <FieldRef Name=""AIPriority"" Ascending=""True""/> </GroupBy>
+            <Where><IsNotNull><FieldRef Name='Priority' /></IsNotNull></Where>";
+createView = new ViewCreationInformation();
+createView.Title = "By Priority";
+//createView.SetAsDefaultView = true;
+createView.ViewFields = new string[] { "Attachments", "Created", "Title" };
+view = viewCollection.Add(createView);
+view.MobileView = false;
+view.MobileDefaultView = true;
+view.ViewQuery = query;
+view.Update();
+
+//Assigned to Me
+query = @"<OrderBy><FieldRef Name='Created' Ascending='False' /></OrderBy>
+                <Where><Eq><FieldRef Name='Reviewer' /><Value Type='User'>[Me]</Value></Eq></Where>";
+createView = new ViewCreationInformation();
+createView.Title = "Assigned to Me";
+//createView.SetAsDefaultView = true;
+createView.ViewFields = new string[] { "Attachments", "Title", "DocType", "Categories" };
+view = viewCollection.Add(createView);
+view.MobileView = false;
+view.MobileDefaultView = true;
+view.ViewQuery = query;
+view.Update();
+```
+
+### Update Quick Launch
+```
+NavigationNodeCollection quickluanch = null;
+quickluanch = web.Navigation.QuickLaunch;
+context.Load(quickluanch);
+context.ExecuteQuery();
+for (int i = quickluanch.Count - 1; i >= 0; i--)
+{
+    quickluanch[i].DeleteObject();
+}
+NavigationNodeCreationInformation createQuick = new NavigationNodeCreationInformation();
+//Head
+createQuick.Title = "Home";
+createQuick.AsLastNode = true;
+createQuick.Url = "SitePages/Home.aspx";
+quickluanch.Add(createQuick);
+
+NavigationNode nodeLeader = quickluanch.Where(q => q.Title == "Home").SingleOrDefault();
+//Link
+createQuick.Title = "Link";
+createQuick.AsLastNode = true;
+createQuick.Url = "Lists/Link/AllItems.aspx";
+nodeLeader.Children.Add(createQuick);
+context.ExecuteQuery();
+```
