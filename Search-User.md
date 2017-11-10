@@ -58,16 +58,3 @@ function onQueryError(sender, args) {
     alert(args.get_message());
 }
 ```
-
-**SharePoint Online Credentials**
-```
-using (ClientContext clientContext = new ClientContext("https://yoursite.sharepoint.com/"))
-{
-    SecureString passWord = new SecureString();
-    foreach (char c in "yourpassword".ToCharArray()) passWord.AppendChar(c);
-    clientContext.Credentials = new SharePointOnlineCredentials("loginname@yoursite.onmicrosoft.com", passWord);
-    Web web = clientContext.Web;
-    clientContext.Load(web);
-    clientContext.ExecuteQuery();
-} 
-```
