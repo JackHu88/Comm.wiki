@@ -420,6 +420,15 @@
 	$pnp.sp.utility.expandGroupsToPrincipals(["Incognito Tracking System - Dev Owners"]).then(function(principals){
 		console.log(principals.ExpandGroupsToPrincipals.results);
 	});
+
+        //	 
+        $pnp.sp.web.lists.getByTitle("Config3").items.filter("substringof('"+name+"',Title)").get().then(function(d){}
+        	console.log(d);
+        }); 
+
+        $pnp.sp.web.lists.getByTitle("Config3").items.filter("startswith(Title,'"+name+"')").get().then(function(d){}
+        	console.log(d);
+        });
 	
 	
 });
