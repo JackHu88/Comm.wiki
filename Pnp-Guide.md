@@ -417,7 +417,7 @@
 	
 	
 	//expand user in group
-	$pnp.sp.utility.expandGroupsToPrincipals(["Incognito Tracking System - Dev Owners"]).then(function(principals){
+	$pnp.sp.utility.expandGroupsToPrincipals(["Dev Owners"]).then(function(principals){
 		console.log(principals.ExpandGroupsToPrincipals.results);
 	});
 
