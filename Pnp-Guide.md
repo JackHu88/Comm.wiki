@@ -407,7 +407,7 @@
 	
 	//search user by name
 	$pnp.sp.utility.searchPrincipals(
-	"Andy Yu",
+	"Jack Hu",
 	$pnp.PrincipalType.User,
 	$pnp.PrincipalSource.All,
 	"",
@@ -429,8 +429,6 @@
         $pnp.sp.web.lists.getByTitle("Config3").items.filter("startswith(Title,'"+name+"')").get().then(function(d){}
         	console.log(d);
         });
-	
-	
 });
 	
 	
