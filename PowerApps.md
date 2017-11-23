@@ -10,6 +10,9 @@ UpdateIf(PowerAppsForm, ID=DataTable1.Selected.ID,{Form_x0020_Status:{'@odata.ty
 })
 ```
 
+### Update User Field
+https://powerusers.microsoft.com/t5/PowerApps-Forum/SharePoint-List-Update-Person-Field/td-p/6980
+
 ### Patch
 https://docs.microsoft.com/en-us/powerapps/functions/function-patch
 
