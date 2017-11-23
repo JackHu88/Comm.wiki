@@ -1,4 +1,7 @@
 https://chuvash.eu/2014/11/27/jsgrid-basics/
+
+https://www.codeproject.com/Articles/813090/Master-detail-with-JSGrid
+
 ```
 (function () {
     window.SP.SOD.executeOrDelayUntilScriptLoaded(function () {
