@@ -1,3 +1,7 @@
+### PowerApps Docs
+https://powerapps.microsoft.com/zh-cn/tutorials/getting-started/
+https://docs.microsoft.com/en-us/powerapps/getting-started
+
 ### UpdateIf
 https://docs.microsoft.com/en-us/powerapps/functions/function-update-updateif
 
