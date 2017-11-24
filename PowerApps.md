@@ -11,6 +11,19 @@ UpdateIf(PowerAppsForm, ID=DataTable1.Selected.ID,{Form_x0020_Status:{'@odata.ty
 ```
 
 ### Update User Field
+```
+UpdateIf(PowerAppsForm, ID=DataTable1.Selected.ID,{Owner:
+{'@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+  Claims:"i:0#.f|membership|" & Lower(User().Email),
+  Department:"",
+  DisplayName:User().FullName,
+  Email:User().Email,
+  JobTitle:".",
+  Picture:"."}
+})
+```
+https://community.powerapps.com/t5/PowerApps-Forum/Update-SharePoint-Person-type-column-using-SubmitForm-function/td-p/66040
+http://www.codeovereasy.com/2017/07/powerapps-set-sharepoint-person-field-to-current-user/
 https://powerusers.microsoft.com/t5/PowerApps-Forum/SharePoint-List-Update-Person-Field/td-p/6980
 
 ### Patch
