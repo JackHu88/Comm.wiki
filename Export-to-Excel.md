@@ -1,3 +1,7 @@
+### Export List to Excel in SharePoint using OOTB
+```
+<button onclick="javascript:window.open('{site Name}/_vti_bin/owssvr.dll?CS=109&Using=_layouts/query.iqy&List={List GUID}&View={View GUID}&CacheControl=1');"><img class="icon" src="{sitename/SiteAssets/excelicon.png" alt=""/>Export to Excel</button>
+```
 ```
 private static void ExporttoExcel(DataTable table)
         {
