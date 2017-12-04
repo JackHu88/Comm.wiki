@@ -306,7 +306,13 @@
 			return Promise.resolve();
 		}
 	});
-		
+	
+	//expand folder & files
+	$pnp.sp.web
+	   .getFolderByServerRelativeUrl(_spPageContextInfo.webServerRelativeUrl + '/Documents') // Here comes a folder/subfolder path
+	   .expand("Folders,Files").get().then(function (result) {
+		 console.log(result);
+	   });
 
 	//$pnp.sp.web.getFileByServerRelativeUrl(file.url)
 	var files;
