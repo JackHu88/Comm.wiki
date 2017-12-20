@@ -306,6 +306,15 @@
 			return Promise.resolve();
 		}
 	});
+        
+        //remove files
+        var promises = [];
+        for(filePath in existingFiles){ 
+		promises.push($pnp.sp.web.getFileByServerRelativeUrl(filePath).delete());
+	}
+        Promise.all(promises).then(function () {
+		console.log("Done");
+	})
 	
 	//expand folder & files
 	$pnp.sp.web
