@@ -64,10 +64,11 @@ namespace WebDomino
             var request = (HttpWebRequest)WebRequest.Create(url);
 
             request.CookieContainer = cookies;
+            request.ContentType = "text/html; charset=gb2312";
             request.Method = "GET";
 
             using (var responseStream = request.GetResponse().GetResponseStream())
-            using (var reader = new StreamReader(responseStream))
+            using (var reader = new StreamReader(responseStream, Encoding.GetEncoding("GB2312")))
             {
                 var result = reader.ReadToEnd();
                 return result;                
