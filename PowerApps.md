@@ -19,7 +19,7 @@ UpdateIf(PowerAppsForm, ID=DataTable1.Selected.ID,{Form_x0020_Status:{'@odata.ty
 UpdateIf(PowerAppsForm, ID=DataTable1.Selected.ID,{Owner:{ 
   '@odata.type':"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser", 
   Claims:"i:0#.f|membership|" & Lower(User().Email), 
-  Department:"", DisplayName:User().Email, 
+  Department:"", DisplayName:User().FullName, 
   Email:User().Email, 
   JobTitle:".", 
   Picture:"."}
