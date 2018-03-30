@@ -36,3 +36,17 @@ https://docs.microsoft.com/en-us/powerapps/functions/function-patch
 https://community.powerapps.com/t5/General-Discussion/Patching-Sharepoint-list-from-checkbox/m-p/89145#M33728
 
 https://powerusers.microsoft.com/t5/General-Discussion/Checkbox-Value-needs-to-Patch-or-UpdateIf-to-SharePoint-List/m-p/89147#M33730
+
+### Calling Microsoft Flow from your application
+https://flow.microsoft.com/en-us/blog/call-flow-restapi/
+
+
+
+
+
+
+
+
+
+
+
