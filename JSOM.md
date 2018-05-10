@@ -54,6 +54,21 @@ function startWorkflow(itemID, subID) {
 EecuteOrDelayUntilScriptLoaded(function () {
   startWorkflow(20,'{BFBD8116-D9D8-4B5B-8C06-BE759043B739}')
 }, "sp.workflowservices.js");
+```
 
+# Inherit Permission
+```
+function inheritPermission(id){
+    var ctx = new SP.ClientContext.get_current();
+    var list = ctx.get_web().get_lists().getByTitle("Team Documents");
+    var item = list.getItemById(id);
+    //item.breakRoleInheritance(false, true);
+    item.resetRoleInheritance();
+    //item.update();
+    ctx.executeQueryAsync(
+      function () {console.log("Done") },
+      function () {console.log("Error")}
+    );
+}
 
 ```
