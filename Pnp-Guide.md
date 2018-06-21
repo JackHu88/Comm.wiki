@@ -25,6 +25,10 @@
         var u = user;
 		var userId= user.data.Id;	
     });
+
+    $pnp.sp.web.getUserById(1).get().then(function(user){
+	console.log(user)
+    });
 	
 	var batch = $pnp.sp.createBatch();
 	$pnp.sp.web.inBatch(batch).ensureUser("a6anqzz").then(function (user){
