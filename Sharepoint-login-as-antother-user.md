@@ -1,0 +1,1 @@
+http://sp2013/_layouts/15/closeconnection.aspx?loginasanotheruser=true
