@@ -52,7 +52,7 @@ namespace EmailTest
             String password = "pwd123";
             MailMessage msg = new MailMessage();
             msg.To.Add(new MailAddress("test@sp2013.com"));
-            msg.From = new MailAddress("Cnmossadmin");
+            msg.From = new MailAddress("test");
             msg.Subject = "Test Office 365 Account";
             msg.Body = "Testing email using Office 365 account.";
             msg.IsBodyHtml = true;
