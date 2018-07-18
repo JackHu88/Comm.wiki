@@ -448,6 +448,9 @@
         $pnp.sp.web.lists.getByTitle("Config3").items.filter("startswith(Title,'"+name+"')").get().then(function(d){}
         	console.log(d);
         });
+
+        //get user groups
+	$pnp.sp.web.getUserById(1).groups.get().then(function(data){console.log(data)})
 });
 	
 	
