@@ -25,7 +25,7 @@ namespace Office365Mail
 
                 _service = new ExchangeService
                 {
-                    Credentials = new WebCredentials("a6anqzz@mmm.com", "HUfeilong20180710")
+                    Credentials = new WebCredentials("xxx@test.com", "xxxxx")
                 };
             }
             catch
