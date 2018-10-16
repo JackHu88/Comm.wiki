@@ -130,15 +130,17 @@ namespace Office365Mail
                         {
                             FileAttachment fileAttachment = attachment as FileAttachment;
                             //FileStream theStream = new FileStream("C:\\temp\\Stream_" + fileAttachment.Name, FileMode.OpenOrCreate, FileAccess.ReadWrite);
-                            //fileAttachment.Load(theStream); fileAttachment.Load(theStream);
+                            //fileAttachment.Load(theStream);
                             Console.WriteLine(attachment.Name);
 
                             MemoryStream stream = new MemoryStream();
                             fileAttachment.Load(stream);
 
-                            StreamReader reader = new StreamReader(stream);
-                            stream.Seek(0, SeekOrigin.Begin);
-                            byte[] bytes = stream.GetBuffer();
+                            byte[] bytes = new byte[0];
+                            BinaryReader r = new BinaryReader(stream);
+                            r.BaseStream.Seek(0, SeekOrigin.Begin);    //将文件指针设置到文件开
+                            bytes = r.ReadBytes((int)r.BaseStream.Length);
+
                         }
                     }
                 }
