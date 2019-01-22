@@ -11,6 +11,23 @@ using (ClientContext clientContext = new ClientContext("https://yoursite.sharepo
 } 
 ```
 
+### SharePoint On-Promise Credentials
+```
+using (ClientContext context = new ClientContext(siteUrl))
+{
+    SecureString securepassWord = new SecureString();
+    foreach (char c in password.ToCharArray())
+    {
+        securepassWord.AppendChar(c);
+    }
+    NetworkCredential myCredential = new NetworkCredential(account, securepassWord);
+    context.Credentials = myCredential;
+    Web web = clientContext.Web;
+    clientContext.Load(web);
+    clientContext.ExecuteQuery();
+} 
+```
+
 ### Add Attachment
 ```
 ClientContext context = new ClientContext("http://sp2013");
