@@ -451,6 +451,12 @@
 
         //get user groups
 	$pnp.sp.web.getUserById(1).groups.get().then(function(data){console.log(data)})
+        
+       //get all item over 5000+
+	$pnp.sp.web.lists.getByTitle("List").items.select("Title").getAll().then(function (data2) {
+		console.log(data2);
+	 })
+
 });
 	
 	
