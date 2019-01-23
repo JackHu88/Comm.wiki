@@ -28,6 +28,26 @@ using (ClientContext context = new ClientContext(siteUrl))
 } 
 ```
 
+### Get File by BYTE
+```
+byte[] byData = null;
+try
+{
+    FileInformation f = Microsoft.SharePoint.Client.File.OpenBinaryDirect(context, fileUrl);
+    context.ExecuteQuery();
+    using (Stream stream = f.Stream)
+    using (var streamReader = new MemoryStream())
+    {
+        stream.CopyTo(streamReader);
+        byData = streamReader.ToArray();
+   }
+}
+catch (Exception ex)
+{
+   Console.WriteLine(ex.Message);
+}
+```
+
 ### Add Attachment
 ```
 ClientContext context = new ClientContext("http://sp2013");
