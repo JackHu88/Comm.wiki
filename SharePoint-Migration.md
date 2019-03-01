@@ -20,6 +20,7 @@ https://sharepointbackup.com/tag/sharepoint-migration-step-by-step/
 https://wmostafaw.com/2013/04/18/deploying-sharepoint-2010-solution-on-sharepoint-2013/
 
 https://social.technet.microsoft.com/Forums/sharepoint/en-US/f60ecfa6-485f-4f55-aea3-7568fe680dc4/how-to-upgrade-a-sp-2010-solution-to-2013-and-continue-development-with-the-new-object-model?forum=sharepointadmin
+
 Physical Path: C:\Program Files\Common Files\Microsoft Shared\Web Server Extensions\14\TEMPLATE\LAYOUTS
 
 Virtual Path: “/_layouts/<your folder>/<your files>”
