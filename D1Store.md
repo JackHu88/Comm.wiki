@@ -144,7 +144,8 @@
 			
 			.m-goods-list {
 				z-index: 0;
-				text-align: left
+				text-align: left;
+				font-size:0;
 			}
 			
 			.m-goods-item,
@@ -156,15 +157,15 @@
 			.m-goods-item {
 				vertical-align: top;
 				display: inline-block;
-				width: 16.4%;
+				width: 16.5%;
 				padding: .2rem .1rem .13rem .2rem;
 				-webkit-box-sizing: border-box;
 				box-sizing: border-box
 			}
 			
-			.m-goods-item:nth-child(2n) {
+			/*.m-goods-item:nth-child(2n) {
 				padding: .2rem .2rem .13rem .1rem
-			}
+			}*/
 			
 			.m-goods-con {
 				display: block;
@@ -634,13 +635,22 @@
 
 			 @media screen and (max-width: 440px) {
                 .m-goods-item {
-					width: 49.3%;
+					width: 50%;
 				}
-				.m-topicComments{
-					padding-bottom: 150px;
+				.m-goods-item:nth-child(2n) {
+					padding: .2rem .2rem .13rem .1rem
 				}
             }
-            
+            @media screen and (min-width:321px) and (max-width:375px){
+			    .m-topicComments{
+					padding-bottom: 100px;
+				}
+			}
+			@media screen and (min-width:376px) and (max-width:440px){
+			    .m-topicComments{
+					padding-bottom: 150px;
+				}
+			}
 
             
             
