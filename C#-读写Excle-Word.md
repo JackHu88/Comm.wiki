@@ -1,6 +1,6 @@
 # 读写Excel有NPOI，读写Word有DocX
 
-**NPOI**
+**NPOI Excel**
 
 https://github.com/tonyqus/npoi
 
@@ -117,6 +117,9 @@ private void ToExcel(string id)
 
 ```
 
+**NPOI Word**
+
+https://blog.csdn.net/WuLex/article/details/81413096
 
 **DocX**
 
