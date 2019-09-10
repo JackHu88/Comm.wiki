@@ -1,8 +1,8 @@
-https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs
-https://social.technet.microsoft.com/wiki/contents/articles/31338.sharepoint-online-using-app-only-policy-to-create-site-collection-in-sharepoint-online.aspx
-
 # TokenHelper
 
+https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs
+
+https://social.technet.microsoft.com/wiki/contents/articles/31338.sharepoint-online-using-app-only-policy-to-create-site-collection-in-sharepoint-online.aspx
 ```
 <configuration>
     <startup> 
