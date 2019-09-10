@@ -118,10 +118,9 @@ https://www.ktskumar.com/2017/01/access-sharepoint-online-using-postman
             {
                 Console.Out.WriteLine(ex.Message); Console.ReadLine();
             }
-
-
-
-            //SharePoint Online
+```
+```
+//SharePoint Online
             var request = (HttpWebRequest)HttpWebRequest.Create(@"https://accounts.accesscontrol.windows.net/" + TenantID + "/tokens/OAuth/2");
             request.Method = "POST";
             request.ContentType = "application/x-www-form-urlencoded";
