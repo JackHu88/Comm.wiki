@@ -68,3 +68,116 @@ var ctx = authManager.GetAppOnlyAuthenticatedContext("https://yourtenant.sharepo
 ```
 
 
+# Http Request
+
+https://www.ktskumar.com/2017/01/access-sharepoint-online-using-postman
+
+```
+<configuration>
+  <appSettings>
+    <add key="ClientID" value="xxx" />
+    <add key="ClientSecret" value="xxx" />
+    <add key="SiteDomain" value="xxx" />
+    <add key="TenantID" value="xxx" />
+    <add key="resource" value="00000003-0000-0ff1-ce00-000000000000" />
+  </appSettings>
+</configuration>
+```
+```
+//On-Premise
+
+            HttpWebRequest endpointRequest = (HttpWebRequest)HttpWebRequest.Create("http://sp2013/_api/web/lists/getByTitle('Tasks')/items");
+
+            endpointRequest.Method = "GET";
+            endpointRequest.Accept = "application/json;odata=verbose";
+
+            NetworkCredential cred = new NetworkCredential(account), securepassWord);
+
+            endpointRequest.Credentials = cred;
+            HttpWebResponse endpointResponse = (HttpWebResponse)endpointRequest.GetResponse();
+            try
+            {
+                WebResponse webResponse = endpointRequest.GetResponse();
+                Stream webStream = webResponse.GetResponseStream();
+                StreamReader responseReader = new StreamReader(webStream);
+                string response = responseReader.ReadToEnd();
+                JObject jobj = JObject.Parse(response);
+                JArray jarr = (JArray)jobj["d"]["results"];
+                foreach (JObject j in jarr)
+                {
+                    Console.WriteLine(j["Title"]);
+                }
+
+                responseReader.Close();
+                //Console.ReadLine();
+            }
+            catch (Exception ex)
+            {
+                Console.Out.WriteLine(ex.Message); Console.ReadLine();
+            }
+
+
+
+            //SharePoint Online
+            var request = (HttpWebRequest)HttpWebRequest.Create(@"https://accounts.accesscontrol.windows.net/" + TenantID + "/tokens/OAuth/2");
+            request.Method = "POST";
+            request.ContentType = "application/x-www-form-urlencoded";
+            request.AllowAutoRedirect = false;
+
+            Encoding myEncoding = Encoding.GetEncoding("gb2312");
+            string requestBody = HttpUtility.UrlEncode("grant_type", myEncoding) + "=" + HttpUtility.UrlEncode("client_credentials", myEncoding)
+                + "&" + HttpUtility.UrlEncode("client_id", myEncoding) + "=" + HttpUtility.UrlEncode(ClientID + "@" + TenantID, myEncoding)
+                + "&" + HttpUtility.UrlEncode("client_secret", myEncoding) + "=" + HttpUtility.UrlEncode(ClientSecret, myEncoding)
+                + "&" + HttpUtility.UrlEncode("resource", myEncoding) + "=" + HttpUtility.UrlEncode(resource + "/" + SiteDomain + "@" + TenantID, myEncoding);
+            byte[] contentBytes = Encoding.UTF8.GetBytes(requestBody);
+
+            request.ContentLength = contentBytes.Length;
+            using (var requestStream = request.GetRequestStream())
+            {
+                requestStream.Write(contentBytes, 0, contentBytes.Length);
+                requestStream.Close();
+
+                HttpWebResponse hwRes = request.GetResponse() as HttpWebResponse;
+                if (hwRes.StatusCode == System.Net.HttpStatusCode.OK)
+                {
+                    Stream rStream = hwRes.GetResponseStream();
+                    StreamReader sr = new StreamReader(rStream, Encoding.UTF8);
+                    string result = sr.ReadToEnd();
+                    sr.Close();
+                    rStream.Close();
+
+                    var obj = JObject.Parse(result);
+                    string access_token = obj.GetValue("access_token").ToString();
+
+                    var request2 = (HttpWebRequest)HttpWebRequest.Create(@"https://tennat.sharepoint.com/_api/web/lists/getByTitle('Test')/items");
+
+                    request2.Method = "Get";
+                    request2.PreAuthenticate = true;
+                    request2.ContentType = "application/json";
+                    request2.AllowAutoRedirect = false;
+                    request2.Accept = "application/json";
+                    request2.Headers.Add("Authorization", "Bearer " + access_token);
+
+                    try
+                    {
+                        WebResponse webResponse = request2.GetResponse();
+                        Stream webStream = webResponse.GetResponseStream();
+                        StreamReader responseReader = new StreamReader(webStream);
+                        string response = responseReader.ReadToEnd();
+                        JObject jobj = JObject.Parse(response);
+                        JArray jarr = (JArray)jobj["value"];
+                        foreach (JObject j in jarr)
+                        {
+                            Console.WriteLine(j["Title"]);
+                        }
+
+                        responseReader.Close();
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.Out.WriteLine(ex.Message); Console.ReadLine();
+                    }
+
+                }
+            }
+```
