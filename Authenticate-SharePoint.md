@@ -1,4 +1,5 @@
-# TokenHelper
+# AppForSharePointOnlineWebToolkit
+https://www.nuget.org/packages/AppForSharePointOnlineWebToolkit
 
 https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs
 
@@ -45,6 +46,8 @@ try {
 ```
 
 # SharePointPnPCoreOnline
+https://www.nuget.org/packages/SharePointPnPCoreOnline
+
 https://gist.github.com/vman/37bab1e1d700be238011f1de23a3e275
 
 https://www.ktskumar.com/2016/05/authenticate-sharepoint-using-pnp-authentication-manager/
