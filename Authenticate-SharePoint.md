@@ -55,8 +55,10 @@ https://www.ktskumar.com/2016/05/authenticate-sharepoint-using-pnp-authenticatio
 https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs
 
 ```
+using Microsoft.SharePoint.Client;
 using OfficeDevPnP.Core;
 
+AuthenticationManager authManager = new AuthenticationManager(); 
 var ctx = authManager.GetAppOnlyAuthenticatedContext("https://yourtenant.sharepoint.com, ClientId, ClientSecret);
 
 
