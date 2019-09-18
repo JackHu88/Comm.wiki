@@ -12,7 +12,7 @@ https://social.technet.microsoft.com/wiki/contents/articles/31338.sharepoint-onl
   <appSettings>
     <add key="ClientId" value="xxxx" />
     <add key="ClientSecret" value="xxx" />
-    <add key="Realm" value="xxxxx" />
+    <add key="Realm" value="xxxxx" /> //Tenant ID
   </appSettings>
 </configuration>
 ```
