@@ -59,8 +59,8 @@ using Microsoft.SharePoint.Client;
 using OfficeDevPnP.Core;
 
 AuthenticationManager authManager = new AuthenticationManager(); 
-var ctx = authManager.GetAppOnlyAuthenticatedContext("https://yourtenant.sharepoint.com, ClientId, ClientSecret);
-
+//var ctx = authManager.GetAppOnlyAuthenticatedContext("https://yourtenant.sharepoint.com, ClientId, ClientSecret);
+var ctx = authManager.GetSharePointOnlineAuthenticatedContextTenant(siteUrl, account, password);
 
             Web web = ctx.Web;
             User user = web.CurrentUser;
