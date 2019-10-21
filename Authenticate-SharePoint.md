@@ -198,6 +198,7 @@ https://www.ktskumar.com/2017/01/access-sharepoint-online-using-postman
 
 ```
 //
+https://blog.csdn.net/cslp517/article/details/66973474
 
 https://stackoverflow.com/questions/54252915/c-sharp-code-to-update-sharepoint-list-item-using-rest-api-call
 
