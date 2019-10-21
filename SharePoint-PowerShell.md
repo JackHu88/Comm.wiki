@@ -32,13 +32,13 @@ Install-SPSolution -identity RebatePayment.wsp -webapplication http://sp2013:333
 upgrade-spcontentdatabase -Id  c5c99ff8-7d86-40a2-a94b-0e805e93977b
 
 
-Restore-SPSite  -Identity http://sp2013:5000/PosSellin/ -Path "D:\Simon\PosSellin.bak" -Force 
-New-SPWeb http://sp2013:2021/sites/IT/ITGCAP -Template "STS#1"
+Restore-SPSite  -Identity http://sp2013:5000/Site/ -Path "D:\Jack\Site.bak" -Force 
+New-SPWeb http://sp2013:2021/sites/IT -Template "STS#1"
 Get-SPSite http://sp2013 | Get-SPWeb -Limit ALL |%{ Get-SPFeature -Web $_ } | Select DisplayName,ID -Unique
 
 
 Export-SPWeb http://sp2013/ESPE  -Path "C:\cmp\ESPE.cmp"  -IncludeUserSecurity   -Verbose
-Import-SPWeb http://sp2013:2021/sites/ESPE/Poa -Path  "C:\cmp\POA.cmp" -IncludeUserSecurity  -Force -Verbose
+Import-SPWeb http://sp2013:2021/sites/test -Path  "C:\cmp\test.cmp" -IncludeUserSecurity  -Force -Verbose
 
 Export-SPWeb -Identity  http://sp2013:2020   -Path "C:\cmp\web2020List.cmp" -ItemUrl /TeamSite/Shared%20Documents  -IncludeUserSecurity  -Verbose
 
@@ -46,6 +46,6 @@ Export-SPWeb -Identity <SiteURL> -Path <Path and File Name> [-ItemUrl <URL of Si
 
 Export-SPWeb -Identity http://sp2013:2022 -ItemUrl  /OGC/Lists/Orders -Path "C:\cmp\Orders.cmp"    -IncludeUserSecurity  -Verbose
 
-Export-SPWeb -Identity http://sp2013:7777/sites/ITAM/ -ItemUrl /sites/ITAM/Lists/ScanAsset -Path "D:\Jack\ScanAsset.cmp" -IncludeVersions All 
+Export-SPWeb -Identity http://sp2013:7777 -ItemUrl /Lists/ScanAsset -Path "D:\Jack\ScanAsset.cmp" -IncludeVersions All 
 
 ```
