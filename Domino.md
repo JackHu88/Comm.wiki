@@ -15,7 +15,9 @@ https://bbs.csdn.net/topics/30214107
 
 1、用COM 方式访问Domino 必须同时安装Notes 客户端。Initialize 方法可以带一个参数
     Initialize（"password"），传入notes.ini 中记录的id文件的密码，这样就不会提示密码。 (C:\Program Files (x86)\IBM\Lotus\Notes\Data)
+
 2、用JAVA访问Domino必须安装JDK，具体版本视Domino版本而定。同时必须引用Domino的相关类库，如NCSO.jar 等。
+
 3、详细方法在 www.lotus.com/ldd 都有。其中Toolkits and Drivers（http://www-10.lotus.com/ldd/toolkits）有几乎所有的工具。甚至还有 Domino 的 JDBC 驱动，完全可以用JDBC 象访问关系数据库一样访问Domino 数据。
 
 Lotus Notes configuration:
@@ -64,5 +66,5 @@ Running a 32 bit web application in IIS 8 with SharePoint 2013
 
 From <https://www.manasbhardwaj.net/running-32-bit-web-application-iis-8/> 
 
-"%systemroot%\system32\inetsrv\AppCmd.exe" set config -section:system.webServer/globalModules /[name='SPNativeRequestModule'].preCondition:integratedMode,bitness64
+"%systemroot%\system32\inetsrv\AppCmd.exe" set config -section:system.webServer/globalModules/[name='SPNativeRequestModule'].preCondition:integratedMode,bitness64
 
