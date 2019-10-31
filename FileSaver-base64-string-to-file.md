@@ -11,6 +11,9 @@ StreamSaver.js 
 
 https://github.com/jimmywarting/StreamSaver.js
 
+Mime Type 
+
+https://github.com/broofa/node-mime
 
 ```
 ***** Work for Chrome
