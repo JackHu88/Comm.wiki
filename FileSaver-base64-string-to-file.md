@@ -19,6 +19,7 @@ function b64toFile(b64Data, filename, contentType) {
     var file = new File(byteArrays, filename, {type: contentType});
     return file;
 }
+//var file=b64toFile(base64string,"R8S new.pdf","application/octet-stream");
 var file=b64toFile(base64string,"R8S new.pdf","application/pdf");
 saveAs(file);
 ```
