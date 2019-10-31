@@ -1,4 +1,15 @@
+FileSaver.js
+
 https://github.com/eligrey/FileSaver.js
+
+Blob.js
+
+https://github.com/eligrey/Blob.js
+
+
+StreamSaver.js 
+
+https://github.com/jimmywarting/StreamSaver.js
 
 ```
 function b64toFile(b64Data, filename, contentType) {
