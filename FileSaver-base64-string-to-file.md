@@ -11,7 +11,9 @@ StreamSaver.js 
 
 https://github.com/jimmywarting/StreamSaver.js
 
+
 ```
+***** Work for Chrome
 function b64toFile(b64Data, filename, contentType) {
     var sliceSize = 512;
     var byteCharacters = atob(b64Data);
@@ -34,6 +36,30 @@ function b64toFile(b64Data, filename, contentType) {
 var file=b64toFile(base64string,"R8S new.pdf","application/pdf");
 saveAs(file);
 ```
+
+```
+*** Work for Chrome & IE
+var blob=b64toBolb(base64string,"application/pdf");
+saveAs(blob,"R8S new.pdf");
+
+function b64toBolb(b64Data, contentType){
+    var sliceSize = 512;
+    var byteCharacters = atob(b64Data);
+    var byteArrays = [];
+
+    for (var offset = 0; offset < byteCharacters.length; offset += sliceSize) {
+        var slice = byteCharacters.slice(offset, offset + sliceSize);
+        var byteNumbers = new Array(slice.length);
+
+        for (var i = 0; i < slice.length; i++) {
+            byteNumbers[i] = slice.charCodeAt(i);
+        }
+        var byteArray = new Uint8Array(byteNumbers);
+        byteArrays.push(byteArray);
+    }
+    var blob = new Blob(byteArrays, {type: contentType});
+    return blob;
+}
 
 ```
 *** C# Web Service
