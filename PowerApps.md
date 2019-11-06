@@ -13,6 +13,8 @@ UpdateIf(PowerAppsForm, ID=DataTable1.Selected.ID,{Form_x0020_Status:{'@odata.ty
   Value:"Approved"}
 })
 ```
+### PowerApps Submit form trigger Flow
+https://docs.microsoft.com/en-us/powerapps/maker/canvas-apps/using-logic-flows
 
 ### Update User Field
 ```
