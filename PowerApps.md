@@ -42,7 +42,8 @@ https://powerusers.microsoft.com/t5/General-Discussion/Checkbox-Value-needs-to-P
 ### Calling Microsoft Flow from your application
 https://flow.microsoft.com/en-us/blog/call-flow-restapi/
 
-
+### Return data from Flow to PowerApps
+https://powerapps.microsoft.com/en-us/blog/return-an-array-from-flow-to-powerapps-response-method/
 
 
 
