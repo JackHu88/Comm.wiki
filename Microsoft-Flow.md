@@ -5,6 +5,8 @@ https://www.sharepointpals.com/post/step-by-step-procedure-to-call-sharepoint-of
 //Calling Microsoft Flow from your application
 https://flow.microsoft.com/fr-fr/blog/call-flow-restapi/
 
+//Using Rest API in PowerApps
+https://powerapps.microsoft.com/en-us/blog/using-azure-functions-in-powerapps/
 
 The remote server returned an error: (503) Server Unavailable.
 
