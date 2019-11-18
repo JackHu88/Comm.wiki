@@ -1,9 +1,11 @@
 ### JSOM ListItemPosition
+https://www.vrdmn.com/2013/07/batch-operations-using-javascript.html
+
+https://www.vrdmn.com/2012/08/paging-in-sharepoint-javascript-client.html
+
 https://code.msdn.microsoft.com/sharepoint/SharePoint-JSOM-list-5104ca92#content
 
 https://www.sptrenches.com/2016/06/get-all-items-in-5000-large-list-with.html
-
-https://www.vrdmn.com/2012/08/paging-in-sharepoint-javascript-client.html
 
 ```
 var listItems;                   // The list of retrieved items.
