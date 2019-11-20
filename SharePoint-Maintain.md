@@ -69,4 +69,8 @@ https://blog.devoworx.net/2015/10/02/the-server-was-unable-to-save-the-form-at-t
 
 IISReset
 
-
+### Update user profile for user whose account name has changed in AD
+```
+Get-SPUser "i:0#.w|domain\user" -web "http://SP2013"	
+Set-SPUser "i:0#.w|domain\user"  -SyncFromAD -web "http://SP2013"
+```	
