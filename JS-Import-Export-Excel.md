@@ -108,7 +108,7 @@ option.datas=[
     }
 ];
 $.ajax({
-    url: "http://mockjs", //请求的url地址
+    url: "http://mockjs.com", //请求的url地址
     dataType: "json", //返回格式为json
     async: false, //请求是否异步，默认为异步，这也是ajax重要特性
     data: {}, //参数值
