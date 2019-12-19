@@ -67,3 +67,67 @@ function json2Excel() {
     saveAs(new Blob([changeData(XLSX.write(workBook, wopts))], {type: 'application/octet-stream'}))
 }
 ````
+
+# Export2Excel.js
+https://blog.csdn.net/qq_34239734/article/details/87696963
+https://www.cnblogs.com/qiu-Ann/p/7743897.html
+````
+const tHeader = ['日期', '姓名', '地址']
+const filterVal = ['date', 'name', 'address']
+const list = this.tableData
+const data = this.formatJson(filterVal, list)
+export_json_to_excel(tHeader, data, '列表excel')
+formatJson(filterVal, jsonData) {
+   return jsonData.map(v => filterVal.map(j => v[j]))
+}
+````
+
+# jsonExportExcel.js & mock.js
+https://blog.csdn.net/jx950915/article/details/80930343
+````
+Mock.mock(
+    'http://mockjs', {
+        'tableData|30000':[{
+            "userName": '@name', //模拟名称
+            "age|1-100": 100, //模拟年龄(1-100)
+            "color": "@color", //模拟色值
+            "date": "@date('yyyy-MM-dd')", //模拟时间
+            "url": "@url()", //模拟url
+        }]
+
+    }
+);
+var option={};
+option.fileName = 'excel'
+option.datas=[
+    {
+        sheetData:'',
+        sheetName:'sheet',
+        // sheetFilter:['userNam','age','color','date','url'],
+        sheetHeader:['名字','年龄','颜色','日期','地址'],
+    }
+];
+$.ajax({
+    url: "http://mockjs", //请求的url地址
+    dataType: "json", //返回格式为json
+    async: false, //请求是否异步，默认为异步，这也是ajax重要特性
+    data: {}, //参数值
+    type: "GET", //请求方式
+    success:function(res){
+        console.log(res.tableData);
+        option.datas[0].sheetData = res.tableData;  
+        // if(res.tableDate == 0)  return;                                                        
+    }
+});
+console.log(option)
+var toExcel=new ExportJsonExcel(option);
+
+
+$(document).ready(function(){
+    $('#wwo').click(function(){
+        toExcel.saveExcel();     
+    });
+});
+
+````
+
