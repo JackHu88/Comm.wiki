@@ -66,6 +66,7 @@ function b64toBolb(b64Data, contentType){
 
 ```
 *** C# Web Service
+```
 [WebMethod]
         [ScriptMethod(ResponseFormat = ResponseFormat.Json)]
         public string DownloadAttrBase64String(string UserPIN, string NoteId, int attPosition)
@@ -74,7 +75,6 @@ function b64toBolb(b64Data, contentType){
             string base64String = "";
             string account = ConfigurationManager.AppSettings["NotesUser"];
             SqlAccount.SPCommonFunctionSoapClient sqlAccount = new SqlAccount.SPCommonFunctionSoapClient();
-
             string password = sqlAccount.GetPassword("Sharepoint Online", account);
 
             string _DominoServer = System.Configuration.ConfigurationManager.AppSettings["NotesServer"];
