@@ -67,6 +67,8 @@ https://powerusers.microsoft.com/t5/Building-Flows/Flow-cannot-update-quot-multi
 Once done you will see a multiline textbox for adding array.
 5. Add Array Variable to that input box.
 
+![](https://powerusers.microsoft.com/t5/image/serverpage/image-id/86743i0475DB67536FDD10/image-size/large?v=1.0&px=999)
+
 
 
 
