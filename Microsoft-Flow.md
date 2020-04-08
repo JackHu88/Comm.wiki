@@ -1,11 +1,11 @@
-Call SharePoint Office 365 REST API
+### Call SharePoint Office 365 REST API
 https://www.sharepointpals.com/post/step-by-step-procedure-to-call-sharepoint-office-365-rest-api-from-microsoft-flow/
 
 
-//Calling Microsoft Flow from your application
+### Calling Microsoft Flow from your application
 https://flow.microsoft.com/fr-fr/blog/call-flow-restapi/
 
-//Using Rest API in PowerApps
+### Using Rest API in PowerApps
 https://powerapps.microsoft.com/en-us/blog/using-azure-functions-in-powerapps/
 
 The remote server returned an error: (503) Server Unavailable.
@@ -40,7 +40,7 @@ https://flow.microsoft.com/zh-cn/documentation/prevent-data-loss/
 Basic
 Windows
 
-
+```
 If(
     IsEmpty('BSO List'), 
 If(SearchInput.Text ="", 
@@ -53,4 +53,21 @@ Filter('Channel Partner', gtDocStatus=Dropdown1.Selected.Value),
 SortByColumns(
 Filter('Channel Partner', StartsWith(gtDocSerialNo,SearchInput.Text) Or StartsWith(ContractNo,SearchInput.Text)), 
 "gtSubmitDate",Ascending)))
+```
+
+### MS Flow update "multiple people or group" field 
+
+https://powerusers.microsoft.com/t5/Building-Flows/Flow-cannot-update-quot-multiple-people-or-group-quot-field/td-p/132466
+
+1. Initiate a variable of type "Array". Ex. 'arrEmails'
+2. Use Action 'Resolve Person'
+ I noticed a value, "SharePoint expanded user field".  Appending this value directly into an array simplified the whole Flow; 
+3. Now go to your action where you want Add/update Multiple User Field.
+4. Click on the the icon near the Text box(Your User Field) 'Switch to input entire array'.
+Once done you will see a multiline textbox for adding array.
+5. Add Array Variable to that input box.
+
+
+
+
 
