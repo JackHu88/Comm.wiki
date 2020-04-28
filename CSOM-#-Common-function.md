@@ -48,6 +48,42 @@ catch (Exception ex)
 }
 ```
 
+### AuthenticationManager DownloadFile
+```
+AuthenticationManager authManager = new AuthenticationManager();
+using (var context = authManager.GetAppOnlyAuthenticatedContext(SiteUrl, ClientId, ClientSecret))
+{
+    //
+    byte[] byData;
+    string fileUrl = "/sites/IT/Shared Documents/Test.docx";
+    var path = "C:\\Test.docx";
+    Microsoft.SharePoint.Client.File file = context.Web.GetFileByServerRelativeUrl(fileUrl);
+    var clientResultStream = file.OpenBinaryStream();
+    context.ExecuteQuery();
+    var stream = clientResultStream.Value;
+
+    /*FileInformation f = Microsoft.SharePoint.Client.File.OpenBinaryDirect(context, fileUrl);
+    context.ExecuteQuery();
+    using (Stream stream = f.Stream)*/
+    using (var streamReader = new MemoryStream())
+    {
+        stream.CopyTo(streamReader);
+        byData = streamReader.ToArray();
+
+        if (System.IO.File.Exists(path))
+        {
+            System.IO.File.Delete(path);
+        }
+
+        FileStream fs = new FileStream(path, FileMode.CreateNew);
+        BinaryWriter bw = new BinaryWriter(fs);
+        bw.Write(byData, 0, byData.Length);
+        bw.Close();
+        fs.Close();
+    }
+}
+```
+
 ### Add Attachment
 ```
 ClientContext context = new ClientContext("http://sp2013");
