@@ -71,7 +71,7 @@ Once done you will see a multiline textbox for adding array.
 
 ### Microsoft Flow Trigger Conditions
 ```
-@equals(triggerBody()?['statuscode'],7)
+@equals(triggerBody()?['Business_x0020_Unit']?['Value'], 'Indiana')
 ```
 ![](https://powerusers.microsoft.com/t5/image/serverpage/image-id/85805iCB07C5AF82A43121/image-size/large?v=1.0&px=999)
 
