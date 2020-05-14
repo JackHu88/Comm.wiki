@@ -72,3 +72,52 @@ function inheritPermission(id){
 }
 
 ```
+# Sharepoint App
+```
+var context = SP.ClientContext.get_current();
+ var oUser = context.get_web().get_siteUsers().getById("1073741822");
+ var oWeb=context.get_web();
+ var collRoleDefinitionBinding = SP.RoleDefinitionBindingCollection.newObject(context);
+ collRoleDefinitionBinding.add(context.get_web().get_roleDefinitions().getByType(SP.RoleType.administrator));
+ oWeb.get_roleAssignments().add(oUser, collRoleDefinitionBinding);
+
+context.load(oWeb);
+context.load(oUser);
+
+ context.executeQueryAsync(onQuerySucceeded, onQueryFailed);
+
+ function onQuerySucceeded(sender, args) {
+  
+ console.log('given access to specific users');
+ }
+  
+ function onQueryFailed(sender, args) {
+  
+ console.log(args);
+ }
+```
+
+# Everyone Except external users
+```
+var context = SP.ClientContext.get_current();
+ var oUser = context.get_web().get_siteUsers().getByLoginName("c:0-.f|rolemanager|spo-grid-all-users/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx");;
+ var oWeb=context.get_web();
+ var collRoleDefinitionBinding = SP.RoleDefinitionBindingCollection.newObject(context);
+ collRoleDefinitionBinding.add(context.get_web().get_roleDefinitions().getByType(SP.RoleType.contributor));
+ oWeb.get_roleAssignments().add(oUser, collRoleDefinitionBinding);
+
+context.load(oWeb);
+context.load(oUser);
+
+ context.executeQueryAsync(onQuerySucceeded, onQueryFailed);
+
+ function onQuerySucceeded(sender, args) {
+  
+ console.log('given access to specific users');
+ }
+  
+ function onQueryFailed(sender, args) {
+  
+ console.log(args);
+ }
+```
