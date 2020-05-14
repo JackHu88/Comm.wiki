@@ -72,7 +72,7 @@ function inheritPermission(id){
 }
 
 ```
-# Sharepoint App
+# Set permission for specific user
 ```
 var context = SP.ClientContext.get_current();
  var oUser = context.get_web().get_siteUsers().getById("1073741822");
@@ -97,7 +97,7 @@ context.load(oUser);
  }
 ```
 
-# Everyone Except external users
+# Set permission for specific group
 ```
 var context = SP.ClientContext.get_current();
  var oUser = context.get_web().get_siteUsers().getByLoginName("c:0-.f|rolemanager|spo-grid-all-users/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx");;
