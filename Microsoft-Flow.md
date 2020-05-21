@@ -76,4 +76,67 @@ Once done you will see a multiline textbox for adding array.
 ![](https://powerusers.microsoft.com/t5/image/serverpage/image-id/85805iCB07C5AF82A43121/image-size/large?v=1.0&px=999)
 
 
-
+### Trigger A Microsoft Flow With A Button Click On SharePoint Online
+https://www.c-sharpcorner.com/article/trigger-a-microsoft-flow-with-a-button-click-on-sharepoint-online/
+```
+$(document).ready(function () {  
+    ExecuteOrDelayUntilScriptLoaded(AttachClickEventToButton, 'SP.js');  
+});  
+  
+//This method attaches click event to input button.  
+function AttachClickEventToButton() {  
+    try {  
+        $("#btnTriggerMicrosoftFlow").click(function () {  
+            StartMicrosoftFlowTriggerOperations();  
+        });  
+    }  
+    catch (e) {  
+        console.log("Error occurred in AttachClickEventToButton " + e.message);  
+    }  
+}  
+  
+//This method triggers the microsoft flow  
+function StartMicrosoftFlowTriggerOperations() {  
+    try {  
+        var dataTemplate = "{\r\n    \"emailaddress\":\"{0}\",\r\n    \"emailSubject\": \"{1}\",\r\n    \"emailBody\": \"{2}\"\r\n}";  
+        var httpPostUrl = "<Supply with the HTTP POST Url>";  
+        //Call FormatRow function and replace with the values supplied in input controls.  
+        dataTemplate = dataTemplate.FormatRow($("#txtEmailAddress").val(), $("#txtEmailSubject").val(), $("#txtEmailBody").val());  
+  
+        var settings = {  
+            "async": true,  
+            "crossDomain": true,  
+            "url": httpPostUrl,  
+            "method": "POST",  
+            "headers": {  
+                "content-type": "application/json",  
+                "cache-control": "no-cache"  
+            },  
+            "processData": false,  
+            "data": dataTemplate  
+        }  
+  
+        $.ajax(settings).done(function (response) {  
+            console.log("Successfully triggered the Microsoft Flow. ");  
+        });  
+    }  
+    catch (e) {  
+        console.log("Error occurred in StartMicrosoftFlowTriggerOperations " + e.message);  
+    }  
+}  
+  
+//This method formats the rowTemplate by replacing the placeholders based on the arguments passed.  
+String.prototype.FormatRow = function () {  
+    try {  
+        var content = this;  
+        for (var i = 0; i < arguments.length; i++) {  
+            var replacement = '{' + i + '}';  
+            content = content.replace(replacement, arguments[i]);  
+        }  
+        return content;  
+    }  
+    catch (e) {  
+        console.log("Error occurred in FormatRow " + e.message);  
+    }  
+}  
+```
