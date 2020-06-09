@@ -459,7 +459,13 @@
 
 });
 	
+substring(triggerBody()?['TestingReport'],add(lastIndexOf(triggerBody()?['TestingReport'],'/'),1),length(triggerBody()?['TestingReport']))
 	
 </script>
 
 ```
+
+https://pnp.github.io/pnpjs/sp/items/
+
+https://cdnjs.com/libraries/pnp-pnpjs
+
