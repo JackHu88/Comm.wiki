@@ -464,6 +464,7 @@ substring(triggerBody()?['TestingReport'],add(lastIndexOf(triggerBody()?['Testin
 </script>
 
 ```
+https://github.com/SharePoint/PnP-JS-Core/wiki/Working-With:-Items#add-multiple-items
 
 https://pnp.github.io/pnpjs/sp/items/
 
