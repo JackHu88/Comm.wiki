@@ -1,5 +1,8 @@
 ### PowerApps Docs
+https://docs.microsoft.com/en-us/powerapps/maker/canvas-apps/formula-reference
+
 https://powerapps.microsoft.com/zh-cn/tutorials/getting-started/
+
 https://docs.microsoft.com/en-us/powerapps/getting-started
 
 ### UpdateIf
@@ -28,7 +31,9 @@ UpdateIf(PowerAppsForm, ID=DataTable1.Selected.ID,{Owner:{
 })
 ```
 http://www.codeovereasy.com/2017/07/powerapps-set-sharepoint-person-field-to-current-user/
+
 https://community.powerapps.com/t5/PowerApps-Forum/Update-SharePoint-Person-type-column-using-SubmitForm-function/td-p/66040
+
 https://powerusers.microsoft.com/t5/PowerApps-Forum/SharePoint-List-Update-Person-Field/td-p/6980
 
 ### Patch
