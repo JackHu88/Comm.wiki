@@ -5,6 +5,9 @@ https://www.sharepointpals.com/post/step-by-step-procedure-to-call-sharepoint-of
 ### Calling Microsoft Flow from your application
 https://flow.microsoft.com/fr-fr/blog/call-flow-restapi/
 
+### Send multiple attachments on a single email
+https://flow.microsoft.com/en-us/blog/multiple-attachments-single-email/
+
 ### Using Rest API in PowerApps
 https://powerapps.microsoft.com/en-us/blog/using-azure-functions-in-powerapps/
 
