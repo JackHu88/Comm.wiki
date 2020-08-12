@@ -1,3 +1,4 @@
+```
 using (SqlConnection SqlCon = new SqlConnection(connectionstring))
 {
     SqlCon.Open();
@@ -27,3 +28,4 @@ using (SqlConnection SqlCon = new SqlConnection(connectionstring))
         SqlCon.Close();
     }
 }
+```
