@@ -8,6 +8,10 @@ https://flow.microsoft.com/fr-fr/blog/call-flow-restapi/
 ### Send multiple attachments on a single email
 https://flow.microsoft.com/en-us/blog/multiple-attachments-single-email/
 
+### Clear multi user fields in SharePoint Online
+https://sharepains.com/2019/08/21/clear-a-multi-user-field-in-sharepoint-using-microsoft-flow-with-the-rest-api/
+
+
 ### Using Rest API in PowerApps
 https://powerapps.microsoft.com/en-us/blog/using-azure-functions-in-powerapps/
 
