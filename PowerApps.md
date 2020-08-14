@@ -1,3 +1,6 @@
+### PowerApps Community
+https://powerusers.microsoft.com/t5/Power-Apps-Community/ct-p/PowerApps1
+
 ### PowerApps Docs
 https://docs.microsoft.com/en-us/powerapps/maker/canvas-apps/formula-reference
 
