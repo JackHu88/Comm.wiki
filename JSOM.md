@@ -54,6 +54,39 @@ function startWorkflow(itemID, subID) {
 EecuteOrDelayUntilScriptLoaded(function () {
   startWorkflow(20,'{BFBD8116-D9D8-4B5B-8C06-BE759043B739}')
 }, "sp.workflowservices.js");
+
+
+
+### 
+SP.SOD.executeFunc("sp.js", "SP.ClientContext" , function(){
+	SP.SOD.registerSod('sp.workflowservices.js', SP.Utilities.Utility.getLayoutsPageUrl('sp.workflowservices.js'));
+	SP.SOD.executeFunc('sp.workflowservices.js', "SP.WorkflowServices.WorkflowServicesManager", function(){
+		var query="<View><Query><Where>";
+			query+='<Eq><FieldRef Name="Status"/><Value Type="Text">Active</Value></Eq>';
+			query+='</Where>';
+			query+='</Query><RowLimit>0</RowLimit></View>';
+			var licenceContext=SP.ClientContext.get_current();                     
+            var licenceWeb=licenceContext.get_web();
+            var licenceList=licenceWeb.get_lists().getByTitle("Test List");
+            var query_licence=new SP.CamlQuery();
+            query_licence.set_viewXml(query);
+            var licenceCollListItem=licenceList.getItems(query_licence);
+            licenceContext.load(licenceCollListItem);
+            licenceContext.executeQueryAsync(Function.createDelegate(this, function (){            
+                var listEnumerator=licenceCollListItem.getEnumerator();
+                console.log(licenceCollListItem.get_count());
+                while(listEnumerator.moveNext())
+                {
+                    var currentItem=listEnumerator.get_current();
+                    
+				    var id=currentItem.get_item('ID');
+                    startWorkflow(id,'{E760DF24-2EAD-45B1-8D85-3227D2A8C491}')
+	                
+				}
+			}),function (sender, args) { console.log(args.get_message()); });
+	});
+})
+
 ```
 
 # Inherit Permission
