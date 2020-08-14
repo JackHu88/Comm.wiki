@@ -19,6 +19,8 @@
 * [SharePoint ListItemPosition](/JackHu88/Comm/wiki/SharePoint-ListItemPosition)
 * [Sharepoint login as antother user](/JackHu88/Comm/wiki/Sharepoint-login-as-antother-user)
 * [Workflow opens blank on Sharepoint Designer 2013](/JackHu88/Comm/wiki/Workflow-opens-blank-on-Sharepoint-Designer-2013)
+* [Make Attachments Mandatory In SharePoint Lists](/JackHu88/Comm/wiki/Make-Attachments-Mandatory-In-SharePoint-Lists)
+
 
 ## JSOM
 * [Client people picker](/JackHu88/Comm/wiki/Client-people-picker)
