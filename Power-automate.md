@@ -90,7 +90,7 @@ $(document).ready(function () {
     ExecuteOrDelayUntilScriptLoaded(AttachClickEventToButton, 'SP.js');  
 });  
   
-//This method attaches click event to input button.  
+### This method attaches click event to input button.  
 function AttachClickEventToButton() {  
     try {  
         $("#btnTriggerMicrosoftFlow").click(function () {  
@@ -102,7 +102,7 @@ function AttachClickEventToButton() {
     }  
 }  
   
-//This method triggers the microsoft flow  
+### This method triggers the microsoft flow  
 function StartMicrosoftFlowTriggerOperations() {  
     try {  
         var dataTemplate = "{\r\n    \"emailaddress\":\"{0}\",\r\n    \"emailSubject\": \"{1}\",\r\n    \"emailBody\": \"{2}\"\r\n}";  
@@ -132,7 +132,7 @@ function StartMicrosoftFlowTriggerOperations() {
     }  
 }  
   
-//This method formats the rowTemplate by replacing the placeholders based on the arguments passed.  
+### This method formats the rowTemplate by replacing the placeholders based on the arguments passed.  
 String.prototype.FormatRow = function () {  
     try {  
         var content = this;  
@@ -149,3 +149,7 @@ String.prototype.FormatRow = function () {
 ```
 
 https://docs.microsoft.com/en-us/power-automate/
+
+### Send multiple attachments on a single email
+https://flow.microsoft.com/en-us/blog/multiple-attachments-single-email/
+
