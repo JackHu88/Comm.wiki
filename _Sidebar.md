@@ -60,6 +60,7 @@
 
 ## Power Paltform
 * [Power automate](/JackHu88/Comm/wiki/Power-automate)
+    * [Power automate](/JackHu88/Comm/wiki/Power-automate)
 * [PowerApps](/JackHu88/Comm/wiki/PowerApps)
 
 ## Others
