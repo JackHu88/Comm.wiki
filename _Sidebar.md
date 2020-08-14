@@ -1,23 +1,7 @@
-## .NET
-* [Export to Excel](/JackHu88/Comm/wiki/.Net-Export-to-Excel)
-* [Send Email with attachment](/JackHu88/Comm/wiki/.Net-Object-Model-%23-Send-Email-with-attachment)
-* [Common function](/JackHu88/Comm/wiki/.NET-Server-Object-Model-%23-Common-function)
-* [Download File](/JackHu88/Comm/wiki/.NET-Server-Object-Model-%23-Download-File)
-* [Access SharePoint Online using Postman](/JackHu88/Comm/wiki/Access-SharePoint-Online-using-Postman)
-* [Byte[]和文件FileStream相互转化](/JackHu88/Comm/wiki/c%23-byte%5B%5D%E5%92%8C%E6%96%87%E4%BB%B6FileStream%E7%9B%B8%E4%BA%92%E8%BD%AC%E5%8C%96)
-* [Generate File wiht UTF8 BOM](/JackHu88/Comm/wiki/C%23-Generate-File-wiht-UTF8-BOM)
-* [Generate word](/JackHu88/Comm/wiki/C%23-generate-word)
-* [Regex replace](/JackHu88/Comm/wiki/C%23-Regex-replace)
-* [WordToPDF.dll](/JackHu88/Comm/wiki/C%23-WordToPDF.dll)
-* [ZIPFile](/JackHu88/Comm/wiki/C%23-ZIPFile)
-* [读写Excle Word](/JackHu88/Comm/wiki/C%23-%E8%AF%BB%E5%86%99Excle-Word)
-* [EPPLUS](/JackHu88/Comm/wiki/EPPLUS)
-* [Generate Word by Template](/JackHu88/Comm/wiki/Generate-Word-by-Template)
-* [Lotus Notes RichText](/JackHu88/Comm/wiki/Lotus-Notes-RichText)
-* [SqlTransaction](/JackHu88/Comm/wiki/SqlTransaction)
-* [Using the Exchange Webs Services API](/JackHu88/Comm/wiki/Using-the-Exchange-Webs-Services-API)
-* [VS Migrate 2010 to 2013 error](/JackHu88/Comm/wiki/VS-Migrate-2010-to-2013-error)
-
+## Power Paltform
+* [Power automate](/JackHu88/Comm/wiki/Power-automate)
+    * [Power automate](/JackHu88/Comm/wiki/Power-automate)
+* [PowerApps](/JackHu88/Comm/wiki/PowerApps)
 
 ## SharePoint
 * [SharePoint Maintain](/JackHu88/Comm/wiki/SharePoint-Maintain)
@@ -34,7 +18,6 @@
 * [SharePoint JSGrid](/JackHu88/Comm/wiki/SharePoint-JSGrid)
 * [SharePoint ListItemPosition](/JackHu88/Comm/wiki/SharePoint-ListItemPosition)
 * [Sharepoint login as antother user](/JackHu88/Comm/wiki/Sharepoint-login-as-antother-user)
-
 
 ## JSOM
 * [Client people picker](/JackHu88/Comm/wiki/Client-people-picker)
@@ -58,10 +41,25 @@
 * [Remote Debug Tool](/JackHu88/Comm/wiki/JS-Remote-Debug-Tool)
 * [Save base64string as file](/JackHu88/Comm/wiki/JS-save-base64string-as-file)
 
-## Power Paltform
-* [Power automate](/JackHu88/Comm/wiki/Power-automate)
-    * [Power automate](/JackHu88/Comm/wiki/Power-automate)
-* [PowerApps](/JackHu88/Comm/wiki/PowerApps)
+## .NET
+* [Export to Excel](/JackHu88/Comm/wiki/.Net-Export-to-Excel)
+* [Send Email with attachment](/JackHu88/Comm/wiki/.Net-Object-Model-%23-Send-Email-with-attachment)
+* [Common function](/JackHu88/Comm/wiki/.NET-Server-Object-Model-%23-Common-function)
+* [Download File](/JackHu88/Comm/wiki/.NET-Server-Object-Model-%23-Download-File)
+* [Access SharePoint Online using Postman](/JackHu88/Comm/wiki/Access-SharePoint-Online-using-Postman)
+* [Byte[]和文件FileStream相互转化](/JackHu88/Comm/wiki/c%23-byte%5B%5D%E5%92%8C%E6%96%87%E4%BB%B6FileStream%E7%9B%B8%E4%BA%92%E8%BD%AC%E5%8C%96)
+* [Generate File wiht UTF8 BOM](/JackHu88/Comm/wiki/C%23-Generate-File-wiht-UTF8-BOM)
+* [Generate word](/JackHu88/Comm/wiki/C%23-generate-word)
+* [Regex replace](/JackHu88/Comm/wiki/C%23-Regex-replace)
+* [WordToPDF.dll](/JackHu88/Comm/wiki/C%23-WordToPDF.dll)
+* [ZIPFile](/JackHu88/Comm/wiki/C%23-ZIPFile)
+* [读写Excle Word](/JackHu88/Comm/wiki/C%23-%E8%AF%BB%E5%86%99Excle-Word)
+* [EPPLUS](/JackHu88/Comm/wiki/EPPLUS)
+* [Generate Word by Template](/JackHu88/Comm/wiki/Generate-Word-by-Template)
+* [Lotus Notes RichText](/JackHu88/Comm/wiki/Lotus-Notes-RichText)
+* [SqlTransaction](/JackHu88/Comm/wiki/SqlTransaction)
+* [Using the Exchange Webs Services API](/JackHu88/Comm/wiki/Using-the-Exchange-Webs-Services-API)
+* [VS Migrate 2010 to 2013 error](/JackHu88/Comm/wiki/VS-Migrate-2010-to-2013-error)
 
 ## Others
 * [Domino](/JackHu88/Comm/wiki/Domino)
