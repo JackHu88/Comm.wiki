@@ -77,6 +77,7 @@ Once done you will see a multiline textbox for adding array.
 ![](https://powerusers.microsoft.com/t5/image/serverpage/image-id/86743i0475DB67536FDD10/image-size/large?v=1.0&px=999)
 
 ### Microsoft Flow Trigger Conditions
+https://siddharthvaghasia.com/2019/08/06/trigger-ms-flow-on-condition-based-on-columns-value-with-sharepoint-list/
 ```
 @equals(triggerBody()?['Business_x0020_Unit']?['Value'], 'Indiana')
 ```
