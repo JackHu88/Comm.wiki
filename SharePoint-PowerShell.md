@@ -69,3 +69,23 @@ Disconnect-SPOService
 Get-SPUser "i:0#.w|domain\account" -web "http://sp2013/sites/it"	
 Set-SPUser "i:0#.w|domain\account"  -SyncFromAD -web "http://sp2013/sites/it"
 ```
+
+### User changed domain
+
+Step 1: Move-SPUser –ignoresid
+```
+# Get the user
+$user = Get-SPUser -Identity "i:0#.w|DomainA\JaneDoe" -Web http://webUrl
+# Write new alias to the content database
+Move-SPUser -Identity $user -NewAlias "i:0#.W|DomainB\JaneDoe" -IgnoreSid
+```
+Step 2: Set-SPUser with SyncFromAD
+```
+# get the moved user
+$newuser = Get-SPUser -Identity "i:0#.w|DomainB\JaneDoe" -Web http://webUrl
+# sync move user from AD
+Set-SPUser -Identity $newuser -SyncFromAD -Confirm:$false
+```
+From <https://n8d.at/move-users-from-domain-a-to-domain-b-in-sharepoint-with-claims-authentication-enabled/> 
+
+https://gallery.technet.microsoft.com/office/Migrating-bulk-SharePoint-72863e36
