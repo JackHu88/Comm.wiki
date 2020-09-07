@@ -86,6 +86,10 @@ $newuser = Get-SPUser -Identity "i:0#.w|DomainB\JaneDoe" -Web http://webUrl
 # sync move user from AD
 Set-SPUser -Identity $newuser -SyncFromAD -Confirm:$false
 ```
-From <https://n8d.at/move-users-from-domain-a-to-domain-b-in-sharepoint-with-claims-authentication-enabled/> 
+https://n8d.at/move-users-from-domain-a-to-domain-b-in-sharepoint-with-claims-authentication-enabled/ 
 
 https://gallery.technet.microsoft.com/office/Migrating-bulk-SharePoint-72863e36
+
+
+### Replace an expiring client secret in a SharePoint Add-in
+https://docs.microsoft.com/en-us/sharepoint/dev/sp-add-ins/replace-an-expiring-client-secret-in-a-sharepoint-add-in
