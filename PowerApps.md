@@ -83,7 +83,15 @@ JobTitle:"",
 Picture:""  
 }
 ```
-
+```
+If(EditForm2.Mode = New,{
+  '@odata.type':"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
+   Claims:Concatenate("i:0#.f|membership|",User().Email),
+   DisplayName:User().FullName,
+   Email:User().Email
+    }, 
+ThisItem.PersonGroup)
+```
 
 
 
