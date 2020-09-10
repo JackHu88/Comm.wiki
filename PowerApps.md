@@ -83,8 +83,9 @@ JobTitle:"",
 Picture:""  
 }
 ```
+### New Model
 ```
-If(EditForm2.Mode = New,{
+If(Text(Form1.Mode)="1",{
   '@odata.type':"#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",
    Claims:Concatenate("i:0#.f|membership|",User().Email),
    DisplayName:User().FullName,
