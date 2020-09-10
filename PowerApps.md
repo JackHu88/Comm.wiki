@@ -58,6 +58,33 @@ https://flow.microsoft.com/en-us/blog/return-data-to-powerapps/
 https://powerapps.microsoft.com/en-us/blog/return-an-array-from-flow-to-powerapps-response-method/
 
 
+### Set user field in edit form
+https://www.c-sharpcorner.com/article/set-default-value-to-person-or-group-field-in-powerapps/
+"Default" & "DefaultSelectedItems" Property
+```
+{  
+ '@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",  
+ DisplayName:User().FullName,  
+ Claims:"i:0#.f|membership|" & Lower(User().Email),  
+ Department:"",  
+ Email:User().Email,  
+ JobTitle:"",  
+ Picture:""  
+}
+```
+```
+{  
+'@odata.type': "#Microsoft.Azure.Connectors.SharePoint.SPListExpandedUser",  
+DisplayName:LookUp(ApplicationInventory,'Application Name'= DataCardValue2.Selected.Value,ApplicationOwner.DisplayName),  
+Claims:"i:0#.f|membership|" & Lower(LookUp(ApplicationInventory,'Application Name'= DataCardValue2.Selected.Value,ApplicationOwner.Email)),  
+Department:"",  
+Email:LookUp(ApplicationInventory,'Application Name'= DataCardValue2.Selected.Value,ApplicationOwner.Email),  
+JobTitle:"",  
+Picture:""  
+}
+```
+
+
 
 
 
