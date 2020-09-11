@@ -98,6 +98,7 @@ ThisItem.PersonGroup)
 ### Connect DB2
 https://docs.microsoft.com/en-us/data-integration/gateway/service-gateway-install
 https://powerusers.microsoft.com/t5/Building-Power-Apps/Help-connecting-IBM-DB2-database-to-powerapps/td-p/39975
+https://powerusers.microsoft.com/t5/Building-Power-Apps/Need-to-connect-to-a-DB2-database-How-to/td-p/331308/page/2
 
 Server: XXXXX.YY.COMPANY.COM:446
 Database: this should only be the server name ( i think the localname of the machine)
