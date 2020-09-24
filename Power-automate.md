@@ -154,7 +154,7 @@ https://docs.microsoft.com/en-us/power-automate/
 ### Send multiple attachments on a single email
 https://flow.microsoft.com/en-us/blog/multiple-attachments-single-email/
 
-
+### Update fields
 ```
 //use variables in expression
 variables('DelegateSecurityLeader')
@@ -168,18 +168,24 @@ first(first(body('Get_FYI')?['value'])?['Users'])?['Claims']
 //get user claims
 first(body('Get_items')?['value'])?[Claims']
 
-//update user claims
-if(empty(variables('SiteManager')),null,variables('SiteManager'))
-
-//update user field in item
+//update user field in in item property
 "Site_x0020_Manager": {
     "Claims": if(empty(variables('SiteManager')),null,variables('SiteManager'))
 }
   
-//update choice field
+//update choice field in item property
 {
   "WF_x0020_Status": {
     "Value": "Released"
   }
 }
+
+//update user claims
+SiteManager
+if(empty(variables('SiteManager')),null,variables('SiteManager'))
+
+//update mutiple user field
+Owners
+concat(';','jhu3.cw@mmm.com',';','jfeng10@mmm.com')
+
 ```
