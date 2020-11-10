@@ -1,3 +1,7 @@
+### Farm solution develop template
+Microsoft Office Developer Tools for Visual Studio 2013
+
+
 ### Install SharePoint 2016, 2013, 2010 Step by Step
 
 http://sharepoint-tutorial.net/page/install-sharepoint.aspx
