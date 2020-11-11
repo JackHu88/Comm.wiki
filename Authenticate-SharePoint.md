@@ -1,4 +1,7 @@
-# AppForSharePointOnlineWebToolkit
+### Enable FBA for SharePoint Server
+https://www.cnblogs.com/goldeneyezhang/p/7755730.html
+
+### AppForSharePointOnlineWebToolkit
 https://www.nuget.org/packages/AppForSharePointOnlineWebToolkit
 
 https://docs.microsoft.com/en-us/sharepoint/dev/solution-guidance/security-apponly-azureacs
