@@ -1,4 +1,4 @@
-# Update Author
+### Update Author
 ```
  var ctx = new SP.ClientContext.get_current();
       var list = ctx.get_web().get_lists().getByTitle("Test");
@@ -10,7 +10,7 @@
       function () {console.log("Error")}
 );
 ```
-# Start Workflow
+### Start Workflow
 ```
 <script type="text/javascript" src="/_layouts/15/sp.js"></script>
 <script type="text/javascript" src="/_layouts/15/sp.core.js"></script>
@@ -89,7 +89,7 @@ SP.SOD.executeFunc("sp.js", "SP.ClientContext" , function(){
 
 ```
 
-# Inherit Permission
+### Inherit Permission
 ```
 function inheritPermission(id){
     var ctx = new SP.ClientContext.get_current();
@@ -105,7 +105,7 @@ function inheritPermission(id){
 }
 
 ```
-# Set permission for specific user
+### Set permission for specific user
 ```
 var context = SP.ClientContext.get_current();
  var oUser = context.get_web().get_siteUsers().getById("1073741822");
@@ -130,7 +130,7 @@ context.load(oUser);
  }
 ```
 
-# Set permission for specific group
+### Set permission for specific group
 ```
 var context = SP.ClientContext.get_current();
  var oUser = context.get_web().get_siteUsers().getByLoginName("c:0-.f|rolemanager|spo-grid-all-users/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx");;
@@ -193,4 +193,38 @@ function onDeleteSucceeded(sender, args) {
 cnt = cnt + 1;
 console.log('Delete success : ' + cnt);
 }
+```
+### Batch Update items
+```
+var oContext=SP.ClientContext.get_current();
+var oWeb=oContext.get_web();
+var oList=oWeb.get_lists().getByTitle("SKU List");
+var camlQuery = new SP.CamlQuery();
+camlQuery.set_viewXml("<View><Query><Where>\
+    <Eq><FieldRef Name=\"License_ID\" /><Value Type=\"Text\">"+licenseId+"</Value></Eq>\
+    </Where></Query></View>");
+var oListItems = oList.getItems(camlQuery); 
+oContext.load(oListItems);
+oContext.executeQueryAsync(function(){   
+    var currentItemArray = [];      
+    var listEnumerator=oListItems.getEnumerator();
+    var childContext=SP.ClientContext.get_current();
+    while(listEnumerator.moveNext())
+    {
+        if(oListItems.get_count()>0){
+            var currentItem = listEnumerator.get_current();
+            var currentId = currentItem.get_item("ID");
+            var oListItem = oList.getItemById(currentId);    		
+            oListItem.set_item('Status', 'Inactive');                  							           		 	
+            oListItem.update();	  
+            currentItemArray.push(oListItem);
+            childContext.load(currentItemArray[currentItemArray.length - 1]);
+        }
+    }
+    childContext.executeQueryAsync(function(){
+        //
+    },function(sender, args){
+        console.log(args.get_message());
+    });				                
+}); 
 ```
