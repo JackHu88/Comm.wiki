@@ -93,3 +93,25 @@ https://gallery.technet.microsoft.com/office/Migrating-bulk-SharePoint-72863e36
 
 ### Replace an expiring client secret in a SharePoint Add-in
 https://docs.microsoft.com/en-us/sharepoint/dev/sp-add-ins/replace-an-expiring-client-secret-in-a-sharepoint-add-in
+
+
+### PNP PowerShell
+//get start
+https://docs.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online?view=sharepoint-ps
+
+
+//Install sharepoint online management shell
+https://www.microsoft.com/en-us/download/details.aspx?id=35588
+
+Install-Module -Name Microsoft.Online.SharePoint.PowerShell -CurrentUser
+Get-Module -Name Microsoft.Online.SharePoint.PowerShell -ListAvailable | Select Name,Version
+
+
+//install pnp powershell
+https://github.com/pnp/PnP-PowerShell
+
+//work
+$targeturl = "https://skydrive3m.sharepoint.com/sites/gccn/"
+Connect-PnPOnline -Url $targetUrl -UseWebLogin
+
+From <https://github.com/pnp/PnP-PowerShell/issues/2949> 
