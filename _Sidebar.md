@@ -45,6 +45,7 @@
 * [Save base64string as file](/JackHu88/Comm/wiki/JS-save-base64string-as-file)
 
 ## .NET
+* [Linq](/JackHu88/Comm/wiki/Linq)
 * [Export to Excel](/JackHu88/Comm/wiki/.Net-Export-to-Excel)
 * [Send Email with attachment](/JackHu88/Comm/wiki/.Net-Object-Model-%23-Send-Email-with-attachment)
 * [Common function](/JackHu88/Comm/wiki/.NET-Server-Object-Model-%23-Common-function)
