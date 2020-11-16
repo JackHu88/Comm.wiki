@@ -103,7 +103,7 @@ https://docs.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect
 //Install sharepoint online management shell
 https://www.microsoft.com/en-us/download/details.aspx?id=35588
 
-Install-Module -Name Microsoft.Online.SharePoint.PowerShell -CurrentUser
+Install-Module -Name Microsoft.Online.SharePoint.PowerShell -Scope CurrentUser
 Get-Module -Name Microsoft.Online.SharePoint.PowerShell -ListAvailable | Select Name,Version
 
 
