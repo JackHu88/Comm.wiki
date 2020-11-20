@@ -1,5 +1,8 @@
 https://www.nuget.org/packages/Select.HtmlToPdf
 
+https://selectpdf.com/docs/Index.htm
+
+
 https://github.com/hzxshark/invoice_template
 
 https://hzxshark.github.io/invoice_template/
