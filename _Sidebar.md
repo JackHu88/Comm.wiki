@@ -46,6 +46,7 @@
 
 ## .NET
 * [Linq](/JackHu88/Comm/wiki/Linq)
+* [HtmlToPdf](/JackHu88/Comm/wiki/HtmlToPdf)
 * [Export to Excel](/JackHu88/Comm/wiki/.Net-Export-to-Excel)
 * [Send Email with attachment](/JackHu88/Comm/wiki/.Net-Object-Model-%23-Send-Email-with-attachment)
 * [Common function](/JackHu88/Comm/wiki/.NET-Server-Object-Model-%23-Common-function)
