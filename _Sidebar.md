@@ -65,6 +65,7 @@
 * [SqlTransaction](/JackHu88/Comm/wiki/SqlTransaction)
 * [Using the Exchange Webs Services API](/JackHu88/Comm/wiki/Using-the-Exchange-Webs-Services-API)
 * [VS Migrate 2010 to 2013 error](/JackHu88/Comm/wiki/VS-Migrate-2010-to-2013-error)
+* [SQL Command](/JackHu88/Comm/wiki/SQL-Command)
 
 ## Others
 * [Domino](/JackHu88/Comm/wiki/Domino)
