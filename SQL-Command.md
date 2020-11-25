@@ -1,20 +1,5 @@
+### Copy data
 ```
-create table SP_Filing_Box(
-	BoxID nvarchar(50) NOT NULL PRIMARY KEY,
-	Capacity nvarchar(50),
-	CartonID nvarchar(50),
-	Created datetime,
-	Modified datetime,
-	CreatedBy nvarchar(50)
-)
-
-alter table dbo.SP_Filing_Output add RackID nvarchar(50)
-
-ALTER TABLE dbo.SP_SKUHistory DROP COLUMN Special_Request
-
-alter table dbo.DashBoard_TeamRoom_Migration ALTER COLUMN F_Status nvarchar(100) NULL 
-
-
 Insert into [RebatePaymentTestDB].[dbo].[RebateDetail]
  ([SequenceNo]
       ,[PDCreatedOn]
@@ -26,8 +11,6 @@ Insert into [RebatePaymentTestDB].[dbo].[RebateDetail]
       ,[PDAuthor]
       ,[EffectiveDate]
  FROM [RebatePayment].[dbo].[RebateDetail]
-
-
 ```
 
 ### payment status
@@ -94,6 +77,22 @@ FOR XML PATH('')),1,1,'') AS Order_UID
 
 ### Filing
 ```
+create table SP_Filing_Box(
+	BoxID nvarchar(50) NOT NULL PRIMARY KEY,
+	Capacity nvarchar(50),
+	CartonID nvarchar(50),
+	Created datetime,
+	Modified datetime,
+	CreatedBy nvarchar(50)
+)
+
+alter table dbo.SP_Filing_Output add RackID nvarchar(50)
+
+ALTER TABLE dbo.SP_SKUHistory DROP COLUMN Special_Request
+
+alter table dbo.DashBoard_TeamRoom_Migration ALTER COLUMN F_Status nvarchar(100) NULL 
+
+
 INSERT INTO dbo.SP_Filing(ReportID,Location,Status,BoxID,Comment,Operator,Created,Modified)
 VALUES('@ReportID'
     ,@Location
