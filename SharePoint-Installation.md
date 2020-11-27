@@ -25,6 +25,8 @@ http://www.cnblogs.com/jianyus/p/7149959.html
 ### 2016 prerequisite
 http://www.cnblogs.com/jianyus/p/6069967.html
 
+### SharePoint 2016 必备组件离线安装介绍
+https://www.cnblogs.com/jianyus/p/6069967.html
 
 ### Multiple Roles
 https://blogs.technet.microsoft.com/meamcs/2012/05/30/prepare-sharepoint-farm-part-4-install-and-configure-sharepoint-farm-3-tier/
