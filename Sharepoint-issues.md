@@ -46,3 +46,23 @@ https://skydrive3m.sharepoint.com/sites/GCCN/_layouts/15/appinv.aspx
 https://www.ktskumar.com/2017/01/access-sharepoint-online-using-postman
 https://docs.microsoft.com/en-us/sharepoint/dev/sp-add-ins/add-in-permissions-in-sharepoint
 ```
+### Download File
+/_layouts/download.aspx?SourceUrl=
+
+### Upload file
+/_layouts/15/Upload.aspx?List=%7B4A8FCC70%2D477F%2D4AE4%2D9F4D%2D00A6191F01AB%7D&
+RootFolder=%2Ftech%2Fec%2FAddNewDocDemo&Source=https%3A%2F%2F
+stargate%2Emetrostarsystems%2Ecom%2Ftech%2Fec%2FAddNewDocDemo%2F
+Forms%2FAllItems%2Easpx&IsDlg=1
+
+### export list data
+/_vti_bin/owssvr.dll?CS=109&Using=_layouts/query.iqy&List={LIST GUID}&View={VIEW GUID}&CacheControl=1
+
+### Add owner to access request list
+```
+Site settings-->Access requests and invitations
+F12 find list guid in line 78 /_layouts/15/listfeed.aspx?List=bb19d85f%2D199d%2D417c%2D8e5f%2D4fac37785982
+go to Access Requests list settings
+/_layouts/15/listedit.aspx?List=bb19d85f%2D199d%2D417c%2D8e5f%2D4fac37785982
+add owner permission
+```
