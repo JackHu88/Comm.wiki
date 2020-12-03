@@ -1,3 +1,6 @@
+### SharePoint Migration Tool
+https://spmtreleasescus.blob.core.windows.net/install/default.htm
+
 ### SP 2010 TO 2013
 https://en.share-gate.com/blog/step-by-step-upgrade-sharepoint-2010-database-to-sharepoint-2013
 
