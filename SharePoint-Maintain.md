@@ -1,5 +1,5 @@
  
-・磁盘清理
+### 磁盘清理
        ・清理Event Log
 		Event Viewer-->Application 右键Clear Log
 		磁盘清理：cleanMgr
@@ -14,7 +14,7 @@
        ・其它（参考网上资料，清理其它可以删除的内容）
  
  
-・运维事项
+### 运维事项
      ・SharePoint 2010内容数据库变成ReadOnly状态，导致网站不能编辑。
               在管理中心将内容数据库设置为Online状态
        ・SharePoint 2013数据库日志增长太大，导致网站不能编辑。
@@ -23,7 +23,7 @@
        ・查看分析Event Log中的错误日志，确保服务器正常运行
 
 
-解决SharePoint_Config_log.ldf文件过大问题
+### 解决SharePoint_Config_log.ldf文件过大问题
 https://blog.csdn.net/wsc449/article/details/7219153
 
 https://www.cnblogs.com/love007/p/5209116.html
@@ -41,13 +41,14 @@ https://docs.microsoft.com/en-us/sharepointmigration/migrate-to-sharepoint-onlin
 https://www.cnblogs.com/awpatp/archive/2012/07/11/2586196.html
 
 
-//SQL time out   720s
+### SQL time out   720s
 <httpRuntime maxRequestLength="51200" executionTimeout="720" />
 https://weblogs.asp.net/jeffwids/how-to-increase-the-timeout-for-a-sharepoint-2010-website
 
 
 
  IIS中的connection timeout.
+Manage web site-->Advances settings-->Connection time-out(seconds)
 
 
 
@@ -74,3 +75,9 @@ IISReset
 Get-SPUser "i:0#.w|domain\user" -web "http://SP2013"	
 Set-SPUser "i:0#.w|domain\user"  -SyncFromAD -web "http://SP2013"
 ```	
+
+hosts路径：
+
+C:\WINDOWS\system32\drivers\etc
+
+xxx.x.xxx.xx       cnmoss301
