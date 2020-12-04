@@ -456,6 +456,24 @@
 	$pnp.sp.web.lists.getByTitle("List").items.select("Title").getAll().then(function (data2) {
 		console.log(data2);
 	 })
+//	 
+	$pnp.sp.web.lists.getByTitle("Config3").items.filter("substringof('"+name+"',Title)").get().then(function(d){}
+		console.log(d);
+    }); 
+	
+	$pnp.sp.web.lists.getByTitle("Config3").items.filter("startswith(Title,'"+name+"')").get().then(function(d){}
+		console.log(d);
+    }); 
+	
+
+	//file copy
+	$pnp.sp.web.getFolderByServerRelativeUrl("/sites/GCCN/rnd/tourrequest/documents/folder1").files.getByName("file.txt")
+	.copyto(strnewurl='/sites/GCCN/rnd/tourrequest/documents/folder2/acento.txt',boverwrite=true);
+	
+	//get all
+	$pnp.sp.web.lists.getByTitle("ClassHistory").items.select("Id,CourseNo").getAll().then(function (data2) {
+		console.log(data2);
+	 })
 
 });
 	
