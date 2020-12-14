@@ -488,3 +488,9 @@ https://pnp.github.io/pnpjs/sp/items/
 
 https://cdnjs.com/libraries/pnp-pnpjs
 
+### pnp cdn
+https://pnp.github.io/pnpjs/transition-guide/
+https://github.com/pnp/pnpjs/tree/version-2/samples/custom-bundle-webpack
+https://webpack.js.org/configuration/
+
+
