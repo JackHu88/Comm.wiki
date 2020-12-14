@@ -489,6 +489,8 @@ https://pnp.github.io/pnpjs/sp/items/
 https://cdnjs.com/libraries/pnp-pnpjs
 
 ### pnp cdn
+https://github.com/pnp/pnpjs/blob/ae7ee2db75b044c6751403ee835a849e563cb9b1/packages/documentation/deployment.md
+
 https://mundrisoft.com/tech-bytes/how-to-add-external-libraries-and-assets-in-sharepoint-client-side-web-part/
 
 https://github.com/SharePoint/sp-dev-docs/blob/master/docs/spfx/web-parts/basics/add-an-external-library.md#loading-a-non-amd-module
