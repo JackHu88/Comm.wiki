@@ -501,4 +501,13 @@ https://github.com/pnp/pnpjs/tree/version-2/samples/custom-bundle-webpack
 
 https://webpack.js.org/configuration/
 
+### SPComponentLoader
+```
+import { SPComponentLoader } from '@microsoft/sp-loader';
+
+let cssURL = "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css";
+SPComponentLoader.loadCss(cssURL);
+SPComponentLoader.loadScript('https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js', { globalExportsName: 'jQuery'});
+```
+
 
