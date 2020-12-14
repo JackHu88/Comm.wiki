@@ -489,6 +489,8 @@ https://pnp.github.io/pnpjs/sp/items/
 https://cdnjs.com/libraries/pnp-pnpjs
 
 ### pnp cdn
+https://github.com/SharePoint/sp-dev-docs/blob/master/docs/spfx/web-parts/basics/add-an-external-library.md#loading-a-non-amd-module
+
 https://pnp.github.io/pnpjs/transition-guide/
 
 https://github.com/pnp/pnpjs/tree/version-2/samples/custom-bundle-webpack
