@@ -488,6 +488,30 @@ https://pnp.github.io/pnpjs/sp/items/
 
 https://cdnjs.com/libraries/pnp-pnpjs
 
+### CDN and SPFx
+```
+If you are developing in SPFx and install and import the PnPjs libraries the default behavior will be to bundle the library into your solution. You have a couple of choices on how best to work with CDNs and SPFx. Because SPFx doesn't currently respect peer dependencies it is easier to reference the pnpjs rollup package for your project. In this case you would install the package, reference it in your code, and update your config.js file externals as follows:
+
+Install
+npm install @pnp/pnpjs --save
+
+In Code
+import { sp } from "@pnp/pnpjs";
+
+sp.web.lists.getByTitle("BigList").get().then(r => {
+
+    this.domElement.innerHTML += r.Title;
+});
+
+config.js
+  "externals": {
+    "@pnp/pnpjs": {
+      "path": "https://cdnjs.cloudflare.com/ajax/libs/pnp-pnpjs/1.1.4/pnpjs.es5.umd.bundle.min.js",
+      "globalName": "pnp"
+    }
+  }
+```
+
 ### pnp cdn
 https://github.com/pnp/pnpjs/blob/ae7ee2db75b044c6751403ee835a849e563cb9b1/packages/documentation/deployment.md
 
