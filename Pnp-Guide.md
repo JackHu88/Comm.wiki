@@ -510,6 +510,8 @@ config.js
       "globalName": "pnp"
     }
   }
+
+https://github.com/pnp/pnpjs/blob/ae7ee2db75b044c6751403ee835a849e563cb9b1/packages/documentation/deployment.md
 ```
 
 ### pnp cdn
