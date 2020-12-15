@@ -572,3 +572,10 @@ $(document).ready(function() {
     });
 
 ```
+
+### Add A JS File To All Pages In A SPFx Modern Pages
+https://www.sharepointpals.com/post/step-by-step-procedure-to-add-a-js-file-to-all-pages-in-a-spfx-modern-pages-using-sharepoint-framework-extension/
+
+### web part image gallery using spfx
+https://www.tatvasoft.co.uk/blog/client-side-web-part-image-gallery-using-spfx-in-modern-communication-site/
+
