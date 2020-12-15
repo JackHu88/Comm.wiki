@@ -538,3 +538,37 @@ SPComponentLoader.loadScript('https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.
 ### Reference to external js files in spfx webparts
 https://social.msdn.microsoft.com/Forums/en-US/e9b2c04b-5171-4cbe-95c5-f4e85712232d/include-reference-to-external-js-files-in-spfx-webparts
 
+### Reference cdn SPServices js in spfx webparts
+```
+"externals": {
+    "jquery": {
+      "path": "https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.3/jquery.js",
+      "globalName": "jQuery"
+    },
+    "SPServices": {
+      "path": "https://cdnjs.cloudflare.com/ajax/libs/jquery.SPServices/2014.02/jquery.SPServices-2014.02.js",
+      "globalName": "jQuery",
+      "globalDependencies": [ "jquery" ]
+    }
+  },
+
+
+const $: any = require("jquery");
+require('SPServices');
+
+$(document).ready(function() {
+      $().SPServices({
+        operation: "GetListItems",
+        async: false,
+        listName: "Alerts",
+        CAMLViewFields: "<ViewFields><FieldRef Name='Title' /></ViewFields>",
+        completefunc: function (xData, Status) {
+          console.log(xData);
+          $(xData.responseXML).SPFilterNode("z:row").each(function() {
+            console.log($(this).attr("ows_Title"))            
+          });
+        }
+      });
+    });
+
+```
