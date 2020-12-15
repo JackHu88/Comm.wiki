@@ -535,5 +535,6 @@ let cssURL = "https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.
 SPComponentLoader.loadCss(cssURL);
 SPComponentLoader.loadScript('https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js', { globalExportsName: 'jQuery'});
 ```
-
+### Reference to external js files in spfx webparts
+https://social.msdn.microsoft.com/Forums/en-US/e9b2c04b-5171-4cbe-95c5-f4e85712232d/include-reference-to-external-js-files-in-spfx-webparts
 
