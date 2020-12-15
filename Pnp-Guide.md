@@ -579,3 +579,5 @@ https://www.sharepointpals.com/post/step-by-step-procedure-to-add-a-js-file-to-a
 ### web part image gallery using spfx
 https://www.tatvasoft.co.uk/blog/client-side-web-part-image-gallery-using-spfx-in-modern-communication-site/
 
+### SPFx samples – A Complete Overview
+https://sharepains.com/2017/07/18/office-365-spfx-samples-a-complete-overview/
