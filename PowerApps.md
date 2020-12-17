@@ -94,6 +94,8 @@ If(Text(Form1.Mode)="1",{
 ThisItem.PersonGroup)
 ```
 
+### Create a Custom Form
+http://simplesolutions365.com/how-to-create-a-custom-form-and-workflow-using-powerapps-and-flow/
 
 ### Connect DB2
 https://docs.microsoft.com/en-us/data-integration/gateway/service-gateway-install
