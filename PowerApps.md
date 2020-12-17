@@ -96,6 +96,29 @@ ThisItem.PersonGroup)
 
 ### Create a Custom Form
 http://simplesolutions365.com/how-to-create-a-custom-form-and-workflow-using-powerapps-and-flow/
+```
+In the “OnNew” field put the following formula:
+
+Set(SharePointFormMode, “CreateForm”); NewForm(CreateItemForm); Navigate(CreateScreen, ScreenTransition.None)
+
+In the “OnEdit” field put the following formula:
+
+Set(SharePointFormMode, “EditForm”); EditForm(EditItemForm); Navigate(EditScreen, ScreenTransition.None)
+
+In the “OnView” field put the following formula:
+
+Set(SharePointFormMode, “ShowForm”); ViewForm(ShowItemForm); Navigate(ShowScreen, ScreenTransition.None)
+
+Now, to ensure the submission and cancellation process works correctly we must expand the more options button so that there are OnSave and OnCancel fields.
+
+In the “OnSave” field put the following formula:
+
+If(SharePointFormMode=”CreateForm”, SubmitForm(CreateItemForm), If(SharePointFormMode=”EditForm”, SubmitForm(EditItemForm)))
+
+In the “OnCancel” field put the following formula:
+
+If(SharePointFormMode=”CreateForm”, ResetForm(CreateItemForm), If(SharePointFormMode=”EditForm”, ResetForm(EditItemForm)))
+```
 
 ### Connect DB2
 https://docs.microsoft.com/en-us/data-integration/gateway/service-gateway-install
