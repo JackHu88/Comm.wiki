@@ -66,3 +66,6 @@ go to Access Requests list settings
 /_layouts/15/listedit.aspx?List=bb19d85f%2D199d%2D417c%2D8e5f%2D4fac37785982
 add owner permission
 ```
+
+### SharePoint 2013 workflow send email permission denied
+if send email to sharepoint group, the group need configure to everyone can view
