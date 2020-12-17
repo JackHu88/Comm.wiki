@@ -478,6 +478,12 @@
 });
 	
 substring(triggerBody()?['TestingReport'],add(lastIndexOf(triggerBody()?['TestingReport'],'/'),1),length(triggerBody()?['TestingReport']))
+
+//Upload Multiple File Attachment
+https://www.c-sharpcorner.com/article/upload-mul-file-attachment-into-sharepoint-list-using-pnp-js/
+
+//Upload multiple files to SP document library
+https://github.com/pnp/pnpjs/issues/1248
 	
 </script>
 
