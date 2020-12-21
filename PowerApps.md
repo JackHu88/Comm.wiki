@@ -96,6 +96,8 @@ ThisItem.PersonGroup)
 
 ### Create a Custom Form
 http://simplesolutions365.com/how-to-create-a-custom-form-and-workflow-using-powerapps-and-flow/
+
+https://powerapps.microsoft.com/en-us/blog/separate-custom-forms/
 ```
 In the “OnNew” field put the following formula:
 
