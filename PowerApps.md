@@ -92,7 +92,13 @@ If(Text(Form1.Mode)="1",{
    Email:User().Email
     }, 
 ThisItem.PersonGroup)
+
+0 – Edit Mode
+1 – New Mode
+2 – Display Mode
+
 ```
+
 
 ### Create a Custom Form
 http://simplesolutions365.com/how-to-create-a-custom-form-and-workflow-using-powerapps-and-flow/
