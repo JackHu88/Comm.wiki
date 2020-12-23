@@ -69,3 +69,6 @@ add owner permission
 
 ### SharePoint 2013 workflow send email permission denied
 if send email to sharepoint group, the group need configure to everyone can view
+
+### Enable Resources Calendar
+https://www.codeproject.com/Articles/588685/Reservation-of-Resources-in-SharePoint-and-SharePo
