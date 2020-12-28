@@ -1,5 +1,10 @@
 ### SharePoint 2016: Content Database limits compared to previous versions
+General Usage
+Limit Type	SharePoint 2019	SharePoint 2016	2013	2010	2007
+Supported	200GB~1TB	200GB~1TB	200GB	200GB	100GB
+
 https://social.technet.microsoft.com/wiki/contents/articles/37750.sharepoint-2016-content-database-limits-compared-to-previous-versions.aspx
+https://spgeeks.devoworx.com/sharepoint-2019-limitations/
 
 ### 磁盘清理
        ・清理Event Log
