@@ -19,7 +19,7 @@ Upgrade-SPSite http://sp2013-VersionUpgrade
 
 
 Add-SPSolution  -LiteralPath  D:\Jack\RebatePayment.wsp
-
+如果只想在当前服务器部署，那么请在部署命令后面加参数Local
 Update-SPSolution -Identity MMAWebPart.wsp -LiteralPath "D:\Jack\MMAWebPart.wsp" -GACDeployment -Force -Local
 Remove-SPSolution -Identity  rebatepayment.wsp    -Force
 
