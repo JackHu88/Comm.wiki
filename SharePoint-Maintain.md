@@ -1,4 +1,6 @@
- 
+### SharePoint 2016: Content Database limits compared to previous versions
+https://social.technet.microsoft.com/wiki/contents/articles/37750.sharepoint-2016-content-database-limits-compared-to-previous-versions.aspx
+
 ### 磁盘清理
        ・清理Event Log
 		Event Viewer-->Application 右键Clear Log
@@ -81,3 +83,6 @@ hosts路径：
 C:\WINDOWS\system32\drivers\etc
 
 xxx.x.xxx.xx       cnmoss301
+
+
+
