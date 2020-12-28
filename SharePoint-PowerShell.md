@@ -48,6 +48,14 @@ Export-SPWeb -Identity http://sp2013:2022 -ItemUrl  /OGC/Lists/Orders -Path "C:\
 
 Export-SPWeb -Identity http://sp2013:7777 -ItemUrl /Lists/ScanAsset -Path "D:\Jack\ScanAsset.cmp" -IncludeVersions All 
 
+
+//create a new content database
+New-SPContentDatabase "<database name>" -DatabaseServer "<database server / alias>" -WebApplication http://sitename
+//move a site collection to the new content database
+Move-SPSite http://webapp/sites/sitename -DestinationDatabase ContentDb2
+
+
+
 ```
 
 ### Not able to open a SharePoint modern site using SharePoint Designer
