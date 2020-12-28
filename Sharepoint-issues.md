@@ -12,6 +12,10 @@
    https://www.microsoft.com/en-us/download/confirmation.aspx?id=42009
 
 
+### Exception from HRESULT: 0x80131904
+Sharepoint数据库日志文件满了，收缩数据库log文件
+
+
 ### Not able to open a SharePoint modern site using SharePoint Designer
 ```
 $cred = Get-Credential
