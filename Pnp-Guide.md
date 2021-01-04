@@ -578,6 +578,8 @@ $(document).ready(function() {
     });
 
 ```
+### Using sp pnp js in SharePoint Framework
+https://github.com/SharePoint/PnP-JS-Core/wiki/Using-sp-pnp-js-in-SharePoint-Framework
 
 ### Add A JS File To All Pages In A SPFx Modern Pages
 https://www.sharepointpals.com/post/step-by-step-procedure-to-add-a-js-file-to-all-pages-in-a-spfx-modern-pages-using-sharepoint-framework-extension/
