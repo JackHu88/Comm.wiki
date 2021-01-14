@@ -1,3 +1,6 @@
+### 注册 Power Apps 社区计划
+https://docs.microsoft.com/zh-cn/powerapps/maker/dev-community-plan
+
 ### PowerApps Community
 https://powerusers.microsoft.com/t5/Power-Apps-Community/ct-p/PowerApps1
 
