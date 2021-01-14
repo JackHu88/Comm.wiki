@@ -97,6 +97,52 @@ ThisItem.PersonGroup)
 1 – New Mode
 2 – Display Mode
 
+//set value before submit form
+
+You can set the default value to the variable in the OnSave property under SharePointIntegration.
+Example:
+If(
+    SharePointForm1.Mode=New,
+    Set(varDefault, User().FullName)
+    );
+SubmitForm(SharePointForm1) 
+Then in the Default/DefaultSelectedItems property on the field control, put
+If(IsBlank(varDefault),ThisItem.[FieldName],varDefault)
+
+From <https://sharepoint.stackexchange.com/questions/283151/set-a-list-item-value-before-submit-on-a-new-form-in-powerapps> 
+
+
+//Display Mode
+If(SharePointForm1.Mode=New,Edit,View)
+
+//get choice value
+ThisItem.Column Name.Value
+
+From <https://anjanjot.com/powerapps-continued/> 
+
+//set choice field
+If(
+    EditForm1.Mode = FormMode.New,
+    { Value: "Morning" },
+    Parent.Default)
+
+From <https://powerusers.microsoft.com/t5/Building-Power-Apps/Setting-a-default-value-for-a-choice-field/td-p/127001> 
+
+//
+If(!Form1.Valid, SubmitForm(Form1), Navigate(CustomFormScreen2));
+
+From <https://powerusers.microsoft.com/t5/Power-Apps-Ideas/Form-validation-without-Submission/idi-p/134725> 
+
+//
+Blank()
+
+From <https://powerusers.microsoft.com/t5/Building-Power-Apps/IsBlank-IsEmpty-or-quot-quot/td-p/180395> 
+
+
+//Update user filed
+If(IsBlank(varOwner),Parent.Default,{Claims: varOwner}))
+
+
 ```
 
 
