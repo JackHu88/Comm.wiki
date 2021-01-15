@@ -1,3 +1,6 @@
+### techcommunity
+https://techcommunity.microsoft.com/t5/sharepoint/ct-p/SharePoint
+
 ### Workflow opens blank on Sharepoint Designer 2013
 1. Clear cache
 
