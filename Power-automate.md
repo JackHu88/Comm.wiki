@@ -189,6 +189,9 @@ Owners
 concat(';','jhu3.cw@mmm.com',';','jfeng10@mmm.com')
 
 //clear user field
+single-valued user field: ‘<user field name>Id’ : -1
+multi-valued user field: ‘<user field name>Id’ : { ‘results’: [0] }
+
 Send http requst to sharepoint
 {
 "__metadata": {
