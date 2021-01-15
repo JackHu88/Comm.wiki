@@ -188,4 +188,13 @@ if(empty(variables('SiteManager')),null,variables('SiteManager'))
 Owners
 concat(';','jhu3.cw@mmm.com',';','jfeng10@mmm.com')
 
+//clear user field
+Send http requst to sharepoint
+{
+"__metadata": {
+"type": "SP.Data.COEAuditListItem"
+},
+"CurrentOwnerId": "-1"
+}
+https://jobs.collab365.community/how-to-update-the-sharepoint-people-picker-field-using-power-automate/?__cf_chl_captcha_tk__=8be9109fb76120cfcc86eca70e8278a8fc64da4f-1610688783-0-AYyGX7jrbiWKYMAA4P70X2bxFledvPpWXhW0ffi2zq9PK-kJNZHfUSUkU-xqlrrymeTdk5sPsELBmaDNDj5p24_ssemIbZbNV7N79RPANndxcy64e-fHS4_EkCTjNC_JeV_p_Hs4IF9uoEv76JrLtk5mH7f_jMEWfx847XaLRTHADUQ0YLhG3v7bh3SOv7dJvyeuTg4ZBjhgkh4CLBqcWoChhfvSSpQ9nyVruADXgJuGDgeBlFQ89XDteL1dUgb3MqhVVOMjEtoTo1N9edS0hK_aTr-j8AswblSGT8eYCofPI5qBaagA3MAQQdDQQNEsegEWZnZG6wsLH4hcGZ1R_msMNIGR16mPx5Dy4Y3SlGe3dfBiFRrgzpCzV_9cncLev8uep94_jLQd5STlUN23-jOK3viV58RaNCjYxD_tsle7D59D_vbya4RkfoGi3Syiuzlf41a1dbP83Xm5cEE1YFWtNDf0o5bNZ5OLnBpLaaTQZ-eChoYNd-lcA7PyJ6RkoJ7OofKnqZsYpg9xjpPJn9UlWdS9AxxJgEXAFkIWFf19PuVPYEwx3Fucic2DqtwTeVPCHx1XAZuDAY4HN647s2hpz25nlRXhsYe6d1nAa_rH
 ```
