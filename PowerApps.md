@@ -1,3 +1,7 @@
+### 微软证书
+https://www.microsoft.com/en-us/learning/dashboard.aspx
+https://mcptnc.microsoft.com/transcript
+
 ### 注册 Power Apps 社区计划
 https://docs.microsoft.com/zh-cn/powerapps/maker/dev-community-plan
 
