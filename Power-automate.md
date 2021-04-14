@@ -214,4 +214,5 @@ uriComponentToString(replace(uriComponent(triggerOutputs()?['body/Description'])
 ```
 https://powerusers.microsoft.com/t5/Building-Flows/Replace-Newline-in-Flow-Expression/td-p/57333
 
-
+### Generate MS Word
+https://www.c-sharpcorner.com/article/generate-ms-word-document-consuming-sharepoint-list-data-from-a-document-templat/
