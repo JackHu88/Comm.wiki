@@ -43,6 +43,23 @@ function handleFile(e) {
     reader.readAsArrayBuffer(f);
 }
 ````
+### Html table to excel
+https://github.com/SheetJS/sheetjs
+
+https://redstapler.co/sheetjs-tutorial-html-table-to-excel/
+
+https://sheetjs.com/demos/table.html
+````
+<script src="../SiteAssets/xlsx.full.min.js" type="text/JavaScript"></script>
+function doit(type, fn, dl) {
+	var elt = document.getElementById('data-table');
+	var wb = XLSX.utils.table_to_book(elt, {sheet:"Sheet JS"});
+	return dl ?
+		XLSX.write(wb, {bookType:type, bookSST:true, type: 'base64'}) :
+		XLSX.writeFile(wb, fn || ('SheetJSTableExport.' + (type || 'xlsx')));
+}
+````
+
 # Export
 ````
 var wopts = {
