@@ -216,3 +216,28 @@ https://powerusers.microsoft.com/t5/Building-Flows/Replace-Newline-in-Flow-Expre
 
 ### Generate MS Word
 https://www.c-sharpcorner.com/article/generate-ms-word-document-consuming-sharepoint-list-data-from-a-document-templat/
+
+### Stop & Set permission
+https://www.c-sharpcorner.com/article/power-automate-break-inheritance-and-set-list-item-level-permissions-in-sharep/
+
+https://www.c-sharpcorner.com/article/set-sharepoint-list-item-permission-using-ms-flow/
+
+_api/web/lists/getbytitle('<List Name>')/items(<List Item ID>)/roleassignments/addroleassignment(principalid='<Group/User’s Principle ID>',roleDefId=<Role Definition ID>) 
+
+
+How to get Role Definition ID
+
+https://www.c-sharpcorner.com/article/get-sharepoint-role-definition-ids/
+ Role Definition Name	 Role Definition Id
+ Full Control	 1073741829
+ Design	 1073741828
+ Edit	 1073741830
+ Contribute	 1073741827
+ Read	 1073741826
+ Limited Access	 1073741825
+ View Only	 1073741924
+
+https://www.portiva.nl/portiblog/2019/10/21/set-list-item-level-permissions-in-sharepoint-using-flow
+
+https://blog.binarybits.net/item-level-permission-in-sharepoint-using-rest-and-power-automate/
+
